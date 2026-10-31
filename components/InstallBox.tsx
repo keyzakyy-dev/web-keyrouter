@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 import { CopyButton } from "./CopyButton";
 
-type InstallTab = "npx" | "npm" | "docker";
+type InstallTab = "npx" | "npm";
 
 const COMMANDS: Record<InstallTab, string> = {
   npx: "npx keyrouter",
