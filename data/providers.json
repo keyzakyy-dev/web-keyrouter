@@ -1,0 +1,91 @@
+{
+  "tiers": [
+    {
+      "id": "subscription",
+      "name": "Subscription",
+      "order": 1,
+      "blurb": "The providers you already pay for, used first while quota lasts.",
+      "providers": [
+        {
+          "name": "Anthropic Claude",
+          "auth": "OAuth / API key",
+          "models": "Claude Sonnet 4.5, Opus 4.x, Haiku",
+          "note": "Works with Claude Code out of the box.",
+          "image": "anthropic"
+        },
+        {
+          "name": "OpenAI Codex",
+          "auth": "OAuth / ChatGPT login",
+          "models": "Codex, GPT-5.x, o-series",
+          "note": "Routes OpenAI calls for Codex and Cursor.",
+          "image": "codex"
+        },
+        {
+          "name": "GitHub Copilot",
+          "auth": "OAuth",
+          "models": "Copilot chat + coding models",
+          "note": "Use your existing Copilot subscription.",
+          "image": "copilot"
+        },
+        {
+          "name": "Google Gemini",
+          "auth": "OAuth / API key",
+          "models": "Gemini 2.5 Pro, Flash",
+          "note": "Premium tier first, free tier fallback.",
+          "image": "gemini"
+        }
+      ]
+    },
+    {
+      "id": "cheap",
+      "name": "Cheap",
+      "order": 2,
+      "blurb": "Low-cost providers that catch the overflow when subscription quota runs out.",
+      "providers": [
+        {
+          "name": "GLM (Zhipu)",
+          "auth": "API key",
+          "models": "GLM-4.6 / GLM-4.5",
+          "note": "Good quality-per-dollar for everyday coding.",
+          "image": "glm"
+        },
+        {
+          "name": "MiniMax",
+          "auth": "API key",
+          "models": "MiniMax-Text-01",
+          "note": "Very low input cost, solid for long contexts.",
+          "image": "minimax"
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "name": "Free",
+      "order": 3,
+      "blurb": "Free tiers that keep you working even when everything else is exhausted.",
+      "providers": [
+        {
+          "name": "Kiro AI",
+          "auth": "Free signup",
+          "models": "Free Claude access",
+          "note": "A free way to try Claude without a subscription.",
+          "image": "kiro"
+        },
+        {
+          "name": "OpenCode Free",
+          "auth": "No login",
+          "models": "Free tier models",
+          "note": "Zero setup, great first provider.",
+          "image": "opencode"
+        },
+        {
+          "name": "Vertex AI (free tier)",
+          "auth": "Google Cloud",
+          "models": "Gemini free quota",
+          "note": "Use the free quota before it resets.",
+          "image": "vertex"
+        }
+      ]
+    }
+  ]
+}

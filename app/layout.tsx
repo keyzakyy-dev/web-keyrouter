@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import "material-symbols/outlined.css";
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" });
+
+export const metadata: Metadata = {
+  title: {
+    default: "KeyRouter - One endpoint. All your AI.",
+    template: "%s · KeyRouter",
+  },
+  description:
+    "KeyRouter is a self-hosted AI router that unifies 40+ providers and 100+ models behind one OpenAI/Claude-compatible endpoint. Automatic fallback, token savings, no cloud lock-in.",
+  metadataBase: new URL("https://keyrouter.dev"),
+  icons: {
+    icon: "/favicon.svg",
+  },
+  openGraph: {
+    title: "KeyRouter, One endpoint. Every AI you already pay for.",
+    description:
+      "Self-hosted AI router for Claude Code, Codex, Cursor, Gemini, OpenCode, Cline and more.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#06090f",
+};
+
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('kr-theme');var d;if(t==='light'||t==='dark'){d=t==='dark';}else{d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;}document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className={`min-h-screen flex flex-col ${inter.variable} ${spaceGrotesk.variable}`}>
+        {children}
+      </body>
+    </html>
+  );
+}

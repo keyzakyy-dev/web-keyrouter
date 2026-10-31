@@ -1,0 +1,30 @@
+{
+  "groups": [
+    {
+      "title": "Start",
+      "commands": [
+        { "cmd": "keyrouter", "desc": "Start with default settings, open the dashboard." },
+        { "cmd": "keyrouter --port 8080", "desc": "Use a custom port." },
+        { "cmd": "keyrouter --no-browser", "desc": "Do not open the browser." },
+        { "cmd": "keyrouter --skip-update", "desc": "Skip the auto-update check." },
+        { "cmd": "keyrouter --help", "desc": "Show all options." }
+      ]
+    },
+    {
+      "title": "Connect to a remote KeyRouter",
+      "commands": [
+        { "cmd": "npx keyrouter connect http://<server>:20131", "desc": "Pick tools interactively and write their configs." },
+        { "cmd": "npx keyrouter connect http://<server>:20131 --tools claude,codex", "desc": "Choose tools in advance." },
+        { "cmd": "npx keyrouter connect --reset --tools claude,codex", "desc": "Undo: remove the written configs." }
+      ]
+    },
+    {
+      "title": "Inspect local config",
+      "commands": [
+        { "cmd": "keyrouter show", "desc": "Show config for every supported tool." },
+        { "cmd": "keyrouter show claude", "desc": "Show config for one tool." },
+        { "cmd": "keyrouter show claude --json", "desc": "Machine-readable output (key masked)." }
+      ]
+    }
+  ]
+}

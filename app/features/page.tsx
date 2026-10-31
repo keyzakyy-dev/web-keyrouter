@@ -1,0 +1,187 @@
+import Link from "next/link";
+import { Container, Card } from "@/components/ui";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+
+const SPAN_CLASS: Record<number, string> = {
+  1: "md:col-span-1",
+  2: "md:col-span-2",
+  3: "md:col-span-3",
+  4: "md:col-span-4",
+};
+
+const FEATURES: {
+  id: string;
+  title: string;
+  icon: string;
+  span: number;
+  problem: string;
+  solution: string;
+}[] = [
+  {
+    id: "translation",
+    title: "Format translation",
+    icon: "sync_alt",
+    span: 2,
+    problem:
+      "Each provider speaks a slightly different API. Tools are built for OpenAI or Claude, and mismatches cause failures.",
+    solution:
+      "One endpoint that converts between OpenAI, Claude, Gemini, Cursor, Kiro and Vertex formats. Any compatible tool works out of the box.",
+  },
+  {
+    id: "multi-account",
+    title: "Multi-account",
+    icon: "group",
+    span: 2,
+    problem:
+      "One account per provider means hitting rate limits on a single key.",
+    solution:
+      "Add several accounts for the same provider. KeyRouter spreads requests across them, balancing load and adding redundancy.",
+  },
+  {
+    id: "limits",
+    title: "Per-key limits",
+    icon: "key",
+    span: 2,
+    problem: "Sharing one router with a team means one key controls everything and everyone.",
+    solution:
+      "Issue per-key token budgets and request rates. Over-limit calls get a clean HTTP 429. Safe to share access.",
+  },
+  {
+    id: "injection",
+    title: "Prompt injection",
+    icon: "input",
+    span: 2,
+    problem: "Different tools need different system personas.",
+    solution: "Inject system prompts globally, per key, or per model, at the router level.",
+  },
+  {
+    id: "fallback",
+    title: "Smart 3-tier fallback",
+    icon: "swap_horiz",
+    span: 4,
+    problem:
+      "A single provider means a single point of failure: quota exhausted, rate limited, or down, and you're blocked.",
+    solution:
+      "KeyRouter routes subscription → cheap → free in order. When tier 1 runs out, requests move to tier 2, then tier 3. No downtime, no manual switching.",
+  },
+  {
+    id: "rtk",
+    title: "RTK Token Saver",
+    icon: "compress",
+    span: 2,
+    problem:
+      "Every git diff, grep match and ls listing is sent verbatim to the model each turn. That's a large chunk of your input tokens going to noise.",
+    solution:
+      "RTK compresses tool output before it reaches the LLM, collapsing paths, trimming output and keeping only the parts that matter. Claims a 20–40% reduction in input tokens per request, depending on workload.",
+  },
+  {
+    id: "refresh",
+    title: "Auto token refresh",
+    icon: "autorenew",
+    span: 1,
+    problem: "OAuth tokens expire and force you to re-login mid-work.",
+    solution: "KeyRouter renews OAuth tokens in the background. You stay signed in.",
+  },
+  {
+    id: "combos",
+    title: "Custom combos",
+    icon: "category",
+    span: 1,
+    problem: "A fixed fallback order doesn't fit every workload.",
+    solution: "Build unlimited model combinations with your own routing strategy per combo.",
+  },
+  {
+    id: "logging",
+    title: "Request log & analytics",
+    icon: "monitoring",
+    span: 1,
+    problem: "When a request fails, you need to know why.",
+    solution: "Live per-request console log, plus token, cost and trend analytics to find optimizations.",
+  },
+  {
+    id: "proxy",
+    title: "Proxy pools",
+    icon: "dns",
+    span: 1,
+    problem: "A large key fleet needs constant health management.",
+    solution: "Server-side health checks, rotation, and cleanup of dead pools keep the fleet healthy.",
+  },
+  {
+    id: "deploy",
+    title: "Deploy anywhere",
+    icon: "rocket_launch",
+    span: 1,
+    problem: "Teams have different hosting preferences.",
+    solution: "Run on localhost, a VPS, Docker, or Kubernetes. One codebase fits all.",
+  },
+];
+
+export const metadata = { title: "Features" };
+
+export default function FeaturesPage() {
+  return (
+    <>
+      <Nav />
+      <main>
+        <Container className="pb-16 pt-10">
+          {/* header */}
+          <div className="mx-auto max-w-2xl text-center">
+            <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+              Everything a router should do
+            </h1>
+            <p className="mt-4 text-lg text-slate-400">
+              KeyRouter handles the tedious parts of working with many AI providers, so you can
+              just keep coding.
+            </p>
+          </div>
+
+          {/* anchor nav */}
+          <nav className="mt-10 flex flex-wrap justify-center gap-2">
+            {FEATURES.map((f) => (
+              <Link
+                key={f.id}
+                href={`#${f.id}`}
+                className="rounded-full border border-line bg-ink-900/60 px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:border-accent-500/40 hover:text-accent-300"
+              >
+                {f.title}
+              </Link>
+            ))}
+          </nav>
+
+          {/* bento grid */}
+          <div className="mt-12 grid gap-6 md:grid-cols-4">
+            {FEATURES.map((f) => (
+              <section
+                key={f.id}
+                id={f.id}
+                className={`scroll-mt-28 ${SPAN_CLASS[f.span] ?? SPAN_CLASS[1]}`}
+              >
+                <Card className="flex h-full flex-col p-5">
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="material-symbols-outlined kr-icon size-9 shrink-0 rounded-lg border border-line bg-ink-800/60 text-[20px] text-accent-300"
+                    >
+                      {f.icon}
+                    </span>
+                    <h2 className="text-lg font-semibold text-white">{f.title}</h2>
+                  </div>
+                  <div className="mt-4 space-y-4">
+                    <p className="text-sm leading-relaxed text-slate-400">
+                      <span className="font-semibold text-slate-500">Problem.</span> {f.problem}
+                    </p>
+                    <p className="text-sm leading-relaxed text-slate-300">
+                      <span className="font-semibold text-accent-300">Fix.</span> {f.solution}
+                    </p>
+                  </div>
+                </Card>
+              </section>
+            ))}
+          </div>
+        </Container>
+      </main>
+      <Footer />
+    </>
+  );
+}

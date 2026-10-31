@@ -1,0 +1,15 @@
+{
+  "baseline": "JWT_SECRET=change-me-to-a-long-random-secret\nINITIAL_PASSWORD=change-me\nDATA_DIR=/var/lib/keyrouter",
+  "recommended": "PORT=20131\nNODE_ENV=production",
+  "vars": [
+    { "name": "JWT_SECRET", "required": "Yes", "desc": "Long random secret for session signing." },
+    { "name": "INITIAL_PASSWORD", "required": "Yes", "desc": "Initial dashboard password, change it after first login." },
+    { "name": "DATA_DIR", "required": "Yes", "desc": "Data directory. Defaults to ~/.keyrouter." },
+    { "name": "PORT", "required": "No", "desc": "Server port. Defaults to 20131." },
+    { "name": "API_KEY_SECRET", "required": "No", "desc": "Secret for API keys issued by the endpoint proxy." },
+    { "name": "MACHINE_ID_SALT", "required": "No", "desc": "Salt for machine identity." },
+    { "name": "CLOUD_URL", "required": "No", "desc": "Cloud sync endpoint. Off by default; set your own domain to enable." },
+    { "name": "BASE_URL", "required": "No", "desc": "Public base URL of this instance." },
+    { "name": "HTTP_PROXY / HTTPS_PROXY", "required": "No", "desc": "Optional outbound proxy for upstream calls." }
+  ]
+}

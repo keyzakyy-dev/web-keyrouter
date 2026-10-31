@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+/* Material Symbols sit in a box. The .material-symbols-outlined class is
+   unlayered and sets display:inline-block, which beats Tailwind's layered
+   `grid`/`place-items-center` utilities. This unlayered rule (declared after
+   the material-symbols import) wins, so the glyph centers in the box. */
+.kr-icon {
+  display: grid;
+  place-items: center;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 20;
+}
+
+@keyframes kr-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.kr-dash {
+  animation: kr-dash 1.6s linear infinite;
+}
+
+/* Electric edge beam (ported from keyrouter usage topology) */
+@keyframes kr-topo-halo {
+  0%, 100% { opacity: 0.85; }
+  40% { opacity: 1; }
+  55% { opacity: 0.55; }
+  70% { opacity: 1; }
+}
+@keyframes kr-topo-dash {
+  to { stroke-dashoffset: -36; }
+}
+.kr-topo-halo {
+  animation: kr-topo-halo 0.4s steps(2) infinite;
+}
+.kr-topo-plasma {
+  stroke-dasharray: 6 4;
+  animation: kr-topo-dash 0.7s linear infinite, kr-topo-halo 0.55s steps(3) infinite;
+}
+.kr-topo-kame {
+  stroke-dasharray: 3.5 2.5;
+  animation: kr-topo-dash 0.85s linear infinite;
+}
+
+/* Active provider logo pulse (ported from keyrouter provider node) */
+@keyframes kr-provider-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 8px #fde047,
+      0 0 20px rgba(251, 191, 36, 0.65),
+      0 0 32px rgba(34, 211, 238, 0.4),
+      inset 0 0 10px rgba(253, 224, 71, 0.3);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 14px #fef08a,
+      0 0 28px #facc15,
+      0 0 44px rgba(34, 211, 238, 0.6),
+      inset 0 0 14px rgba(255, 255, 255, 0.25);
+  }
+}
+.kr-provider-pulse {
+  animation: kr-provider-pulse 0.75s ease-in-out infinite;
+}
+
+/* ---- Scroll reveal (entrance, staggered) ---- */
+.kr-reveal {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kr-reveal[data-kr="up"] { transform: translateY(28px); filter: blur(6px); }
+.kr-reveal[data-kr="left"] { transform: translateX(-32px); filter: blur(6px); }
+.kr-reveal[data-kr="right"] { transform: translateX(32px); filter: blur(6px); }
+.kr-reveal[data-kr="zoom"] { transform: scale(0.92); filter: blur(8px); }
+.kr-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---- Ambient loops ---- */
+@keyframes kr-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.kr-float { animation: kr-float 6s ease-in-out infinite; }
+@keyframes kr-callout-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent-500) 0%, transparent); }
+  50% { box-shadow: 0 0 30px 2px color-mix(in srgb, var(--color-accent-500) 35%, transparent); }
+}
+.kr-callout-glow { animation: kr-callout-glow 3s ease-in-out infinite; }
+@keyframes kr-headline-swipe {
+  0% { background-position: 230% 0, 0 0; }
+  100% { background-position: -130% 0, 0 0; }
+}
+.kr-headline-idle {
+  background-image:
+    linear-gradient(110deg, transparent 28%, var(--color-accent-300) 50%, transparent 72%),
+    linear-gradient(#fff, #fff);
+  background-size: 250% 100%, 100% 100%;
+  background-position: 0 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: kr-headline-swipe 9s ease-in-out infinite;
+}
+html:not(.dark) .kr-headline-idle {
+  background-image:
+    linear-gradient(110deg, transparent 28%, var(--color-accent-300) 50%, transparent 72%),
+    linear-gradient(#1a1a1a, #1a1a1a);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .kr-float,
+  .kr-callout-glow,
+  .kr-headline-idle { animation: none; }
+}
+
+/* ---- KeyRouter brand tokens (aligned with the keyrouter repo) ----
+   Brand = monochrome black/white. Accent = neutral gray in light,
+   yellow (#fbbf24) in dark. Surfaces: warm "instrument paper" light,
+   near-black neutral dark. */
+
+:root {
+  --t-ink-950: #f2f0e9;
+  --t-ink-900: #faf8f2;
+  --t-ink-800: #f4f1e9;
+  --t-ink-700: #ebe7db;
+  --t-ink-600: #dcd7ca;
+  --t-line: #dcd7ca;
+  --t-accent-300: #3f3f46;
+  --t-accent-400: #525252;
+  --t-accent-500: #404040;
+  --t-accent-600: #262626;
+}
+
+.dark {
+  --t-ink-950: #0f0f0f;
+  --t-ink-900: #1a1a1a;
+  --t-ink-800: #222222;
+  --t-ink-700: #2b2b2b;
+  --t-ink-600: #2e2e2e;
+  --t-line: #2e2e2e;
+  --t-accent-300: #fbbf24;
+  --t-accent-400: #f59e0b;
+  --t-accent-500: #fbbf24;
+  --t-accent-600: #f59e0b;
+}
+
+@theme {
+  --color-ink-950: var(--t-ink-950);
+  --color-ink-900: var(--t-ink-900);
+  --color-ink-800: var(--t-ink-800);
+  --color-ink-700: var(--t-ink-700);
+  --color-ink-600: var(--t-ink-600);
+  --color-accent-300: var(--t-accent-300);
+  --color-accent-400: var(--t-accent-400);
+  --color-accent-500: var(--t-accent-500);
+  --color-accent-600: var(--t-accent-600);
+  --color-line: var(--t-line);
+
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk",
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  /* Tighter radii across the whole site */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.75rem;
+}
+
+/* ---- Light-mode text fixes (dark keeps default slate-on-dark) ---- */
+html:not(.dark) {
+  --color-slate-200: #1a1a1a;
+  --color-slate-300: #404040;
+  --color-slate-400: #5a564c;
+  --color-slate-500: #8a857a;
+  --color-slate-600: #a3a09a;
+  --color-slate-700: #dcd7ca;
+}
+html:not(.dark) .text-white {
+  color: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Allow long inline code in docs to wrap instead of overflowing on small screens. */
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Header brand mark (repo-aligned): primary box, white glyph in light,
+   yellow box + black glyph in dark. Plain classes so they win over
+   Tailwind utility ordering. */
+.kr-logo-box {
+  background-color: #525252;
+}
+.dark .kr-logo-box {
+  background-color: #fbbf24;
+}
+.kr-logo-glyph {
+  color: #ffffff;
+}
+.dark .kr-logo-glyph {
+  color: #000000;
+}
+
+/* Idle shake for the hero CTA rocket icon. */
+.kr-rocket-shake {
+  display: inline-block;
+  animation: kr-rocket-shake 2.4s ease-in-out infinite;
+}
+@keyframes kr-rocket-shake {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-12deg); }
+  90% { transform: rotate(9deg); }
+  94% { transform: rotate(-6deg); }
+  98% { transform: rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-rocket-shake { animation: none; }
+}
+
+/* Docs mobile sidebar drawer slide-in. */
+.kr-drawer {
+  animation: kr-slide-in 0.25s ease-out;
+}
+.kr-overlay {
+  animation: kr-fade-in 0.2s ease-out;
+}
+@keyframes kr-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes kr-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.kr-drawer-closing {
+  animation: kr-slide-out 0.25s ease-in forwards;
+}
+.kr-overlay-closing {
+  animation: kr-fade-out 0.2s ease-in forwards;
+}
+@keyframes kr-slide-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes kr-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-drawer, .kr-overlay, .kr-drawer-closing, .kr-overlay-closing { animation: none; }
+}
+
+/* Hero background: dotted pattern matching the mockup node, fading out
+   toward the bottom. Plain class, wins over Tailwind. */
+.kr-hero-grid {
+  background-image:
+    radial-gradient(circle, rgba(148, 163, 184, 0.32) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+/* Headings use the Space Grotesk display face (repo-aligned).
+   Note: reference the next/font variables directly, the Tailwind
+   @theme aliases (--font-display/--font-sans) reference these vars only
+   on <body>, so they compute empty on :root. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-space-grotesk), "Space Grotesk", -apple-system,
+    BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Nav links: same display face as headings (font-display utility is
+   unreliable here, so reference the variable directly). */
+.kr-nav-link {
+  font-family: var(--font-space-grotesk), "Space Grotesk", -apple-system,
+    BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+}
+.kr-display {
+  font-family: var(--font-space-grotesk), "Space Grotesk", -apple-system,
+    BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-slate-400);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(251, 191, 36, 0.25);
+}
+
+/* Brand marquee (provider logos) */
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
+}
+
+/* thin scrollbars for code blocks */
+.scroll-thin::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 999px;
+}
