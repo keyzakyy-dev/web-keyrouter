@@ -6,7 +6,7 @@ export const metadata = {
   title: "Documentation",
   description:
     "KeyRouter documentation: quick start, installation, provider setup, CLI reference, security, FAQ.",
-  alternates: { canonical: "https://keyrouter.dev/docs/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/" },
 };
 
 const SECTIONS = [

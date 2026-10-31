@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "KeyRouter is a self-hosted AI router that unifies 40+ providers and 100+ models behind one OpenAI/Claude-compatible endpoint. Automatic fallback, token savings, no cloud lock-in.",
-  metadataBase: new URL("https://keyrouter.dev"),
+  metadataBase: new URL("https://router.keyzakyy.com"),
   icons: {
     icon: "/favicon.svg",
   },
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
     description:
       "Self-hosted AI router for Claude Code, Codex, Cursor, Gemini, OpenCode, Cline and more.",
     type: "website",
-    url: "https://keyrouter.dev",
+    url: "https://router.keyzakyy.com",
     siteName: "KeyRouter",
     locale: "en_US",
     images: [
       {
-        url: "https://keyrouter.dev/keyrouter-screenshot.png",
+        url: "https://router.keyzakyy.com/keyrouter-screenshot.png",
         width: 1200,
         height: 630,
         alt: "KeyRouter - self-hosted AI gateway",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "KeyRouter - One endpoint. All your AI.",
     description:
       "Self-hosted AI router unifying 40+ providers behind one OpenAI/Claude-compatible endpoint.",
-    images: ["https://keyrouter.dev/keyrouter-screenshot.png"],
+    images: ["https://router.keyzakyy.com/keyrouter-screenshot.png"],
   },
   robots: {
     index: true,

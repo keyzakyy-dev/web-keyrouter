@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 export const metadata = {
   title: "Legal",
   description: "Legal: MIT license, terms and attribution for KeyRouter.",
-  alternates: { canonical: "https://keyrouter.dev/legal/" },
+  alternates: { canonical: "https://router.keyzakyy.com/legal/" },
 };
 
 export default function LegalPage() {

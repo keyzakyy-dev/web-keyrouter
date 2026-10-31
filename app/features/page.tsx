@@ -121,7 +121,7 @@ export const metadata = {
   title: "Features",
   description:
     "KeyRouter features: token saving, 3-tier fallback, format translation, multi-account, quota tracking, per-key limits.",
-  alternates: { canonical: "https://keyrouter.dev/features/" },
+  alternates: { canonical: "https://router.keyzakyy.com/features/" },
 };
 
 export default function FeaturesPage() {

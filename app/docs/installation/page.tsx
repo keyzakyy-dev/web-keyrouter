@@ -3,7 +3,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 export const metadata = {
   title: "Installation",
   description: "Install KeyRouter: npx, npm global, Docker, or prebuilt binaries.",
-  alternates: { canonical: "https://keyrouter.dev/docs/installation/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/installation/" },
 };
 
 export default function InstallationPage() {

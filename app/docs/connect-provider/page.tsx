@@ -4,7 +4,7 @@ export const metadata = {
   title: "Connect a provider",
   description:
     "How to connect Anthropic, OpenAI, Gemini, Cursor and more providers to KeyRouter.",
-  alternates: { canonical: "https://keyrouter.dev/docs/connect-provider/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/connect-provider/" },
 };
 
 export default function ConnectProviderPage() {

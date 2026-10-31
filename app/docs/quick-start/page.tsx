@@ -6,7 +6,7 @@ export const metadata = {
   title: "Quick start",
   description:
     "Get started with KeyRouter in minutes: install, open the dashboard, connect a provider and route traffic.",
-  alternates: { canonical: "https://keyrouter.dev/docs/quick-start/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/quick-start/" },
 };
 
 type Step = {

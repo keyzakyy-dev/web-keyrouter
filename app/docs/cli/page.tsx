@@ -5,7 +5,7 @@ export const metadata = {
   title: "CLI reference",
   description:
     "Reference for the keyrouter CLI: connect providers, manage routing, run the local gateway.",
-  alternates: { canonical: "https://keyrouter.dev/docs/cli/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/cli/" },
 };
 
 const GROUPS = cli.groups as { title: string; commands: { cmd: string; desc: string }[] }[];

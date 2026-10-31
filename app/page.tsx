@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: "KeyRouter - One endpoint. All your AI.",
   description:
     "Self-hosted AI router that unifies 40+ providers and 100+ models behind one OpenAI/Claude-compatible endpoint. Automatic fallback, token savings, no cloud lock-in.",
-  alternates: { canonical: "https://keyrouter.dev/" },
+  alternates: { canonical: "https://router.keyzakyy.com/" },
 };
 
 const FEATURES = [
@@ -96,7 +96,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: "KeyRouter",
-            url: "https://keyrouter.dev/",
+            url: "https://router.keyzakyy.com/",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Self-hosted (Linux/macOS/Windows, Docker)",
             description:

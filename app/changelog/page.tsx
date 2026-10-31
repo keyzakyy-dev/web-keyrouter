@@ -38,7 +38,7 @@ function EntryBody({ lines }: { lines: string[] }) {
 export const metadata = {
   title: "Changelog",
   description: "Release notes and version history for KeyRouter.",
-  alternates: { canonical: "https://keyrouter.dev/changelog/" },
+  alternates: { canonical: "https://router.keyzakyy.com/changelog/" },
 };
 
 export default function ChangelogPage() {

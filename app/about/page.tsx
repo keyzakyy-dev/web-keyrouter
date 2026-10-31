@@ -6,7 +6,7 @@ export const metadata = {
   title: "About",
   description:
     "Learn about KeyRouter, the self-hosted AI gateway that unifies 40+ providers behind one OpenAI/Claude-compatible endpoint.",
-  alternates: { canonical: "https://keyrouter.dev/about/" },
+  alternates: { canonical: "https://router.keyzakyy.com/about/" },
 };
 
 export default function AboutPage() {

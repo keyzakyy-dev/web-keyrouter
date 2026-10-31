@@ -5,7 +5,7 @@ export const metadata = {
   title: "Environment variables",
   description:
     "All environment variables for KeyRouter: base URLs, API keys and routing config.",
-  alternates: { canonical: "https://keyrouter.dev/docs/environment-variables/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/environment-variables/" },
 };
 
 const VARS = env.vars as { name: string; required: string; desc: string }[];

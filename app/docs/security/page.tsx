@@ -4,7 +4,7 @@ export const metadata = {
   title: "Security",
   description:
     "How KeyRouter handles secrets, encryption, prompt injection controls and access control.",
-  alternates: { canonical: "https://keyrouter.dev/docs/security/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/security/" },
 };
 
 export default function SecurityPage() {

@@ -37,7 +37,7 @@ export const metadata = {
   title: "FAQ",
   description:
     "Frequently asked questions about KeyRouter: pricing, self-hosting, providers and privacy.",
-  alternates: { canonical: "https://keyrouter.dev/docs/faq/" },
+  alternates: { canonical: "https://router.keyzakyy.com/docs/faq/" },
 };
 
 export default function FaqPage() {
