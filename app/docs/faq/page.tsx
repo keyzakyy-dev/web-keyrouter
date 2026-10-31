@@ -33,7 +33,12 @@ const FAQS = [
   },
 ];
 
-export const metadata = { title: "FAQ" };
+export const metadata = {
+  title: "FAQ",
+  description:
+    "Frequently asked questions about KeyRouter: pricing, self-hosting, providers and privacy.",
+  alternates: { canonical: "https://keyrouter.dev/docs/faq/" },
+};
 
 export default function FaqPage() {
   return (

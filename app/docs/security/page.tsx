@@ -1,6 +1,11 @@
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = { title: "Security" };
+export const metadata = {
+  title: "Security",
+  description:
+    "How KeyRouter handles secrets, encryption, prompt injection controls and access control.",
+  alternates: { canonical: "https://keyrouter.dev/docs/security/" },
+};
 
 export default function SecurityPage() {
   return (

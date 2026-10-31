@@ -2,7 +2,12 @@ import { Container, Eyebrow, Card } from "@/components/ui";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: "About",
+  description:
+    "Learn about KeyRouter, the self-hosted AI gateway that unifies 40+ providers behind one OpenAI/Claude-compatible endpoint.",
+  alternates: { canonical: "https://keyrouter.dev/about/" },
+};
 
 export default function AboutPage() {
   return (

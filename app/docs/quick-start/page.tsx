@@ -2,7 +2,12 @@ import { Card } from "@/components/ui";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ToolConfigurator } from "@/components/ToolConfigurator";
 
-export const metadata = { title: "Quick start" };
+export const metadata = {
+  title: "Quick start",
+  description:
+    "Get started with KeyRouter in minutes: install, open the dashboard, connect a provider and route traffic.",
+  alternates: { canonical: "https://keyrouter.dev/docs/quick-start/" },
+};
 
 type Step = {
   title: string;

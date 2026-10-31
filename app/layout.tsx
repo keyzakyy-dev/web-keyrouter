@@ -22,6 +22,28 @@ export const metadata: Metadata = {
     description:
       "Self-hosted AI router for Claude Code, Codex, Cursor, Gemini, OpenCode, Cline and more.",
     type: "website",
+    url: "https://keyrouter.dev",
+    siteName: "KeyRouter",
+    locale: "en_US",
+    images: [
+      {
+        url: "https://keyrouter.dev/keyrouter-screenshot.png",
+        width: 1200,
+        height: 630,
+        alt: "KeyRouter - self-hosted AI gateway",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KeyRouter - One endpoint. All your AI.",
+    description:
+      "Self-hosted AI router unifying 40+ providers behind one OpenAI/Claude-compatible endpoint.",
+    images: ["https://keyrouter.dev/keyrouter-screenshot.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 

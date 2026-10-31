@@ -7,6 +7,14 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SocialProof } from "@/components/SocialProof";
 import { BrandMarquee } from "@/components/BrandMarquee";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "KeyRouter - One endpoint. All your AI.",
+  description:
+    "Self-hosted AI router that unifies 40+ providers and 100+ models behind one OpenAI/Claude-compatible endpoint. Automatic fallback, token savings, no cloud lock-in.",
+  alternates: { canonical: "https://keyrouter.dev/" },
+};
 
 const FEATURES = [
   {
@@ -81,6 +89,22 @@ const CLI_TOOLS = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "KeyRouter",
+            url: "https://keyrouter.dev/",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "Self-hosted (Linux/macOS/Windows, Docker)",
+            description:
+              "Self-hosted AI router unifying 40+ providers and 100+ models behind one OpenAI/Claude-compatible endpoint.",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          }),
+        }}
+      />
       <Nav />
       <main>
         {/* Hero */}

@@ -40,7 +40,12 @@ const ROWS = [
   },
 ];
 
-export const metadata = { title: "Compare" };
+export const metadata = {
+  title: "Compare",
+  description:
+    "KeyRouter vs direct provider APIs and other AI gateways — multi-account pooling, automatic fallback, token savings.",
+  alternates: { canonical: "https://keyrouter.dev/compare/" },
+};
 
 export default function ComparePage() {
   return (

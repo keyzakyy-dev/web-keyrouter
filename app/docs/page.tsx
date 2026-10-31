@@ -2,7 +2,12 @@ import Link from "next/link";
 import { Card } from "@/components/ui";
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = { title: "Documentation" };
+export const metadata = {
+  title: "Documentation",
+  description:
+    "KeyRouter documentation: quick start, installation, provider setup, CLI reference, security, FAQ.",
+  alternates: { canonical: "https://keyrouter.dev/docs/" },
+};
 
 const SECTIONS = [
   {

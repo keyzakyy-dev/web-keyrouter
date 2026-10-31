@@ -117,7 +117,12 @@ const FEATURES: {
   },
 ];
 
-export const metadata = { title: "Features" };
+export const metadata = {
+  title: "Features",
+  description:
+    "KeyRouter features: token saving, 3-tier fallback, format translation, multi-account, quota tracking, per-key limits.",
+  alternates: { canonical: "https://keyrouter.dev/features/" },
+};
 
 export default function FeaturesPage() {
   return (

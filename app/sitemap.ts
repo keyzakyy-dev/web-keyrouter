@@ -4,31 +4,29 @@ export const dynamic = "force-static";
 
 const BASE = "https://keyrouter.dev";
 
-const PATHS = [
-  "",
-  "/features",
-  "/how-it-works",
-  "/providers",
-  "/compare",
-  "/community",
-  "/about",
-  "/legal",
-  "/docs",
-  "/docs/quick-start",
-  "/docs/installation",
-  "/docs/connect-provider",
-  "/docs/team-mode",
-  "/docs/security",
-  "/docs/cli",
-  "/docs/environment-variables",
-  "/docs/faq",
-];
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((p) => ({
-    url: `${BASE}${p}`,
+  const routes = [
+    "",
+    "/features",
+    "/compare",
+    "/about",
+    "/changelog",
+    "/legal",
+    "/docs",
+    "/docs/quick-start",
+    "/docs/installation",
+    "/docs/connect-provider",
+    "/docs/team-mode",
+    "/docs/security",
+    "/docs/cli",
+    "/docs/environment-variables",
+    "/docs/faq",
+  ];
+
+  return routes.map((route) => ({
+    url: `${BASE}${route}/`,
     lastModified: new Date(),
-    changeFrequency: p ? "weekly" : "daily",
-    priority: p ? 0.8 : 1,
+    changeFrequency: route.startsWith("/docs") ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route.startsWith("/docs") ? 0.8 : 0.6,
   }));
 }

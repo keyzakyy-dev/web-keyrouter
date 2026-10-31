@@ -35,7 +35,11 @@ function EntryBody({ lines }: { lines: string[] }) {
   return <div className="mt-3 space-y-1.5">{body}</div>;
 }
 
-export const metadata = { title: "Changelog" };
+export const metadata = {
+  title: "Changelog",
+  description: "Release notes and version history for KeyRouter.",
+  alternates: { canonical: "https://keyrouter.dev/changelog/" },
+};
 
 export default function ChangelogPage() {
   const entries = parseChangelog();

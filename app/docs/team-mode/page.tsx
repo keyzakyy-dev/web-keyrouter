@@ -1,6 +1,10 @@
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = { title: "Team mode" };
+export const metadata = {
+  title: "Team mode",
+  description: "Share KeyRouter with your team: organization rules, quotas and per-key limits.",
+  alternates: { canonical: "https://keyrouter.dev/docs/team-mode/" },
+};
 
 export default function TeamModePage() {
   return (

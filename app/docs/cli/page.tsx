@@ -1,7 +1,12 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import cli from "@/data/cli.json";
 
-export const metadata = { title: "CLI reference" };
+export const metadata = {
+  title: "CLI reference",
+  description:
+    "Reference for the keyrouter CLI: connect providers, manage routing, run the local gateway.",
+  alternates: { canonical: "https://keyrouter.dev/docs/cli/" },
+};
 
 const GROUPS = cli.groups as { title: string; commands: { cmd: string; desc: string }[] }[];
 
