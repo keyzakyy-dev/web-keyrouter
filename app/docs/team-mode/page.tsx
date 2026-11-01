@@ -18,6 +18,11 @@ export default function TeamModePage() {
         Already have KeyRouter on a team server? Use the <code className="font-mono text-accent-300">connect</code>{" "}
         command to configure your local CLI tools to talk to it without starting a local server.
       </p>
+      <p className="mt-4 leading-relaxed text-slate-400">
+        For shared use, narrow each API key to the combos and models you want the holder to reach,
+        and expose the server over a reverse proxy, Tailscale, or KeyRouter's remote access tunnel.
+        Keys and logs stay in your own data directory.
+      </p>
 
       <div className="mt-6 space-y-3">
         <CodeBlock

@@ -108,6 +108,30 @@ const FEATURES: {
     solution: "Server-side health checks, rotation, and cleanup of dead pools keep the fleet healthy.",
   },
   {
+    id: "pxpipe",
+    title: "PXPIPE image compression",
+    icon: "image",
+    span: 1,
+    problem: "Screenshots and images in requests eat tokens fast.",
+    solution: "PXPIPE compresses image payloads before they reach the model, alongside RTK's text tool-output savings.",
+  },
+  {
+    id: "model-access",
+    title: "Per-key model access",
+    icon: "admin_panel_settings",
+    span: 1,
+    problem: "Sharing one endpoint can expose every provider and model.",
+    solution: "Restrict each API key to specific combos and models, so you can share the router without sharing everything.",
+  },
+  {
+    id: "remote",
+    title: "Remote access & MCP",
+    icon: "hub",
+    span: 2,
+    problem: "A local router is only useful on one machine.",
+    solution: "Expose KeyRouter over a tunnel for remote access, and plug into MCP servers. Video, search, web-fetch and embeddings modalities ride the same endpoint.",
+  },
+  {
     id: "deploy",
     title: "Deploy anywhere",
     icon: "rocket_launch",
@@ -120,7 +144,7 @@ const FEATURES: {
 export const metadata = {
   title: "Features",
   description:
-    "KeyRouter features: token saving, 3-tier fallback, format translation, multi-account, quota tracking, per-key limits.",
+    "KeyRouter features: token saving, 3-tier fallback, format translation, multi-account, quota tracking, per-key model access.",
   alternates: { canonical: "https://router.keyzakyy.com/features/" },
 };
 

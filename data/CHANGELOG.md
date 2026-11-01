@@ -1,20 +1,65 @@
-# v0.5.112 (2026-10-28)
-
-## Features
-- **MiniMax Code**: add lease auth mode that rides the desktop app's sign-in through a named-pipe/unix-socket broker (length-prefixed JSON protocol, broker-owned token refresh, no refresh token held locally since MiniMax tokens are single-use), with a dashboard lease button and usage attribution
-- **Nace Drex**: add the `nace` provider to the System One lane with `drex`, `drex-v2.0` and `drex-max`
-- **CommandCode**: align request headers with the official CLI 1.88.0 through a shared `commandCodeHeaders` service
-- **Codex**: add `gpt-6.1-terra` (responses-lite lane, GPT-6-Lite thinking levels)
+# v1.0.7 (2026-11-01)
 
 ## Fixes
-- **NVIDIA NIM**: normalize assistant `reasoning` aliases to `reasoning_content` before forwarding, avoiding NIM's duplicate-field 400 when clients send both.
-- **Lazy Runtime**: make the on-demand wreq-js/playwright-core installer work inside published builds, fetch `createRequire` at runtime instead of the bundler-stubbed static import, mark the runtime-dir `import()` calls `webpackIgnore` so file URLs are not captured as bundle chunks, anchor npm to the runtime dir with a minimal `package.json`, and wipe + reinstall once when npm exits 0 on a partially-extracted package (#5245)
-- **Docker**: bake `wreq-js` and `playwright-core` into the runner image's `node_modules` (builder-stage isolated install) so OpenCode Free resolves without runtime downloads (#5245)
-- **Chat**: surface upstream SSE `error` frames in non-streaming responses, answer with the upstream status (4xx/5xx) and message instead of swallowing them into a generic 502
-- **Translator**: enforce Gemini protobuf type predicates on schema `items` and `properties` instead of forwarding shapes the upstream would silently mistype
-- **Providers**: keep full `LLM|id|secret` (Muse) key strings opaque in bulk-add instead of splitting on the first pipe into name/key, auto-naming them LLM 1, LLM 2, …
-- **DeepSeek**: replace the vendored PoW hash implementation with a noble-hashes keccak port (DeepSeekHashV1, SHA3-256 with round 0 skipped), shrinking `deepseek-pow-hash.js` by ~430 lines
-- **GitHub Copilot**: apply Claude 5.5 thinking rules to Copilot's dotted model ids (`claude-opus-5.5*`, `claude-sonnet-5.5`) and make `claude-haiku-5.5` adaptive-only on its Anthropic-native shim, whose budget-shaped thinking comes back 400
+- **ci**: bump checkout/setup-node actions to v6 (Node 20 deprecation)
+
+# v1.0.6 (2026-11-01)
+
+## Features
+- **Usage**: redesigned Request Details tab — 8-tile metric strip (latency split per stage, tokens, cost), PXPIPE card, and payload tabs (Request / Translated / Raw / Response) with copy-to-JSON blocks replacing the old accordions; redacted payloads now render as an explanatory card instead of `{"redacted": true}`
+- **Usage**: filter toolbar moved into the table header — sticky mono-uppercase header, status dots, `tabular-nums` alignment, compact `TTFT/Total` latency, chevron row targets, and an explicit empty state
+- **Providers**: model import now reports its outcome (imported/skipped/failed) in a modal instead of a native browser `alert()`
+- **CLI**: the system tray now ships the same brand mark as the dashboard header (Windows `icon.ico` at 16/24/32/48/64, macOS/Linux `icon.png` at 64×64)
+
+## Fixes
+- **Branding**: align the web favicon and PWA icons (`/favicon.svg`, `/icons/icon-192.svg`, `/icons/icon-512.svg`, `src/app/favicon.ico`) with the header logo — same palette as `--color-primary` (gray in light, amber in dark) and the route glyph centered in the tile
+- **Theme**: warm neutral dark palette to match the light cream theme; remove all gradients in favor of solid brand/neutral surfaces, and fix token-saver icons in dark
+- **Profile**: unify settings typography — Space Grotesk headings/titles, mono uppercase captions and helper text, consistent SSO panel, and a SegmentedControl for the theme switcher
+- **Profile**: keep the Security icon visible in dark mode, unify backup/password actions as secondary buttons, and use font-display on both buttons
+- **Endpoint**: align empty-state title/caption and item title typography with the dashboard
+- **CLI Tools**: consistent light/dark theming and fonts, plus self-hosted CJK/Arabic/Devanagari font subsets
+- **Login**: route glyph in the brand tile, and an idle glow/sweep on the "KeyRouter Proxy" wordmark
+- **Navigation**: table pagination counter and rows-per-page menu (opens upward, sized to its content)
+
+# v1.0.5 (2026-10-31)
+
+The `1.0.5` tarball on npm was built before the branding and usage work above; this release supersedes it.
+
+# v1.0.4 (2026-10-31)
+
+## Features
+- **Nav**: add a Settings entry to the system nav group
+
+# v1.0.3 (2026-10-31)
+
+## Features
+- **Header**: add an "Update available" button that polls `/api/version` and opens a copy-install-command modal with a shutdown action
+
+## Fixes
+- **CLI**: `killAllAppProcesses()` now resolves the process tree (WMI `ParentProcessId` on Windows, `ps -eo pid,ppid,cmd` on Linux/macOS) and only kills KeyRouter's own `next-server`, so KeyRouter and 9Router can run side by side
+- **Header**: drive the version label from `package.json` instead of a hardcoded value
+
+# v1.0.2 (2026-10-31)
+
+## Features
+- **Rebrand**: ship the launcher tray and the web PWA icons under the KeyRouter brand
+- **Updater**: move the launcher's status endpoint to port `20132` so app and CLI keep their port tables separate
+
+## Fixes
+- **Ports**: default app port moves from `20128` to `20131` to coexist with a running 9Router instance
+- **Docs**: drop `keyrouter.com` references (website not live yet) and point remote access at localhost/Tailscale
+- **Endpoint Proxy**: keep upstream provider identity headers instead of rewriting them
+
+# v1.0.0 (2026-10-31)
+
+First release under the KeyRouter name (fork of 9Router, published to npm as `keyrouter` from `keyzakyy-dev/keyrouter`).
+
+## Features
+- **Rebrand**: dashboard, CLI, docs, and i18n READMEs rebranded from 9Router to KeyRouter
+- **Docs**: rewrite the README around the KeyRouter release and refresh the screenshots
+
+## Fixes
+- **CLI**: relicense the launcher under the same license as the app and expose the KeyRouter package name in its build
 
 # v0.5.111 (2026-10-26)
 
