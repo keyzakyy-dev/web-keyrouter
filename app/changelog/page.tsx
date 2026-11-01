@@ -9,30 +9,82 @@ function inline(text: string): string {
     .replace(/`([^`]+)`/g, "<code>$1</code>");
 }
 
+type Block =
+  | { type: "h4"; text: string }
+  | { type: "p"; html: string }
+  | { type: "ul"; items: string[] };
+
 function EntryBody({ lines }: { lines: string[] }) {
-  const body: React.ReactNode[] = [];
-  let sub: React.ReactNode | null = null;
-  lines.forEach((line, i) => {
+  const blocks: Block[] = [];
+  let curList: string[] | null = null;
+  const flushList = () => {
+    if (curList) {
+      blocks.push({ type: "ul", items: curList });
+      curList = null;
+    }
+  };
+
+  lines.forEach((line) => {
     const trim = line.trim();
     if (!trim) return;
     if (trim.startsWith("## ")) {
-      sub = (
-        <h4 key={`h${i}`} className="mt-4 text-xs font-semibold uppercase tracking-wider text-accent-300">
-          {trim.replace(/^##\s+/, "")}
-        </h4>
-      );
-      body.push(sub);
+      flushList();
+      blocks.push({ type: "h4", text: trim.replace(/^##\s+/, "") });
       return;
     }
-    body.push(
-      <p
-        key={i}
-        className="text-sm leading-relaxed text-slate-400"
-        dangerouslySetInnerHTML={{ __html: inline(trim.replace(/^-\s+/, "")) }}
-      />
-    );
+    if (trim.startsWith("- ")) {
+      const body = trim.slice(2);
+      const m = body.match(/^\*\*([^*]+)\*\*:\s*(.*)$/);
+      const html = m
+        ? `<span class="kr-chg-cat">${m[1]}</span> ${inline(m[2])}`
+        : inline(body);
+      (curList ??= []).push(html);
+      return;
+    }
+    flushList();
+    blocks.push({ type: "p", html: inline(trim) });
   });
-  return <div className="mt-3 space-y-1.5">{body}</div>;
+  flushList();
+
+  return (
+    <div className="mt-4 space-y-4">
+      {blocks.map((b, i) => {
+        if (b.type === "h4") {
+          return (
+            <h4
+              key={i}
+              className="flex items-center gap-2 pt-1 text-xs font-semibold uppercase tracking-wider text-accent-300 first:pt-0"
+            >
+              <span className="h-px flex-1 bg-line" />
+              {b.text}
+            </h4>
+          );
+        }
+        if (b.type === "ul") {
+          return (
+            <div key={i} className="space-y-2.5">
+              {b.items.map((html, j) => (
+                <div key={j} className="flex gap-2.5">
+                  <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-slate-500" />
+                  <p
+                    className="min-w-0 flex-1 text-sm leading-relaxed text-slate-400"
+                    dangerouslySetInnerHTML={{ __html: html }}
+                  />
+                </div>
+              ))}
+            </div>
+          );
+        }
+        return (
+          <p
+            key={i}
+            className="text-sm leading-relaxed text-slate-400"
+            dangerouslySetInnerHTML={{ __html: b.html }}
+          />
+        );
+      })}
+    </div>
+  );
 }
 
 export const metadata = {
