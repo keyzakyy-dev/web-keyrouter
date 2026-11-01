@@ -1,5 +1,6 @@
 import { DocsSidebar } from "@/components/DocsSidebar";
 import { Nav } from "@/components/Nav";
+import { DocsMobileNav } from "@/components/DocsMobileNav";
 import { DocsEditLink } from "@/components/DocsEditLink";
 import { DocsSearch } from "@/components/DocsSearch";
 import { VersionSelect } from "@/components/VersionSelect";
@@ -8,7 +9,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Nav />
-      <main className="border-b border-line">
+      <main className="border-b border-line pt-24">
         <div className="mx-auto flex w-full max-w-[80rem]">
           <aside className="hidden w-64 shrink-0 border-r border-line p-6 lg:block">
             <DocsSidebar />
@@ -29,6 +30,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
       </main>
+      <DocsMobileNav />
     </>
   );
 }

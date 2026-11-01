@@ -10,11 +10,15 @@ export function Logo({
   showVersion = true,
   showIcon = true,
   showBox = true,
+  showText = true,
+  boxSize = 9,
 }: {
   className?: string;
   showVersion?: boolean;
   showIcon?: boolean;
   showBox?: boolean;
+  showText?: boolean;
+  boxSize?: number;
 }) {
   return (
     <Link
@@ -24,8 +28,11 @@ export function Logo({
     >
       {showIcon &&
         (showBox ? (
-          <span className="kr-logo-box grid size-9 shrink-0 place-items-center rounded-[10px] shadow-[var(--shadow-warm)] transition-transform duration-150 group-hover:scale-[1.04]">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="kr-logo-glyph">
+          <span
+            className="kr-logo-box grid shrink-0 place-items-center rounded-[10px] shadow-[var(--shadow-warm)] transition-transform duration-150 group-hover:scale-[1.04]"
+            style={{ width: boxSize * 4, height: boxSize * 4 }}
+          >
+            <svg width={boxSize * 2.6} height={boxSize * 2.6} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="kr-logo-glyph">
               <path d={ROUTE_PATH} />
             </svg>
           </span>
@@ -34,16 +41,15 @@ export function Logo({
             <path d={ROUTE_PATH} />
           </svg>
         ))}
-      <span className="flex flex-col leading-tight">
-        <span className="font-display text-xl font-semibold tracking-[-0.02em] text-white">
-          Key<span className="text-accent-300">Router</span>
+      {showText && (
+        <span className="flex flex-col leading-tight">
+          {showVersion && (
+            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+              v0.5.112
+            </span>
+          )}
         </span>
-        {showVersion && (
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            v0.5.112
-          </span>
-        )}
-      </span>
+      )}
     </Link>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "material-symbols/outlined.css";
+import "@fontsource-variable/tasa-orbiter";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -68,6 +70,7 @@ export default function RootLayout({
       </head>
       <body className={`min-h-screen flex flex-col ${inter.variable} ${spaceGrotesk.variable}`}>
         {children}
+        <SmoothScroll />
       </body>
     </html>
   );

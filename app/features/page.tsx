@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container, Card } from "@/components/ui";
+import { Reveal } from "@/components/Reveal";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
@@ -152,45 +153,52 @@ export default function FeaturesPage() {
   return (
     <>
       <Nav />
-      <main>
-        <Container className="pb-16 pt-10">
+      <main className="pt-24">
+        <Container className="pb-16">
           {/* header */}
           <div className="mx-auto max-w-2xl text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
-              Everything a router should do
-            </h1>
-            <p className="mt-4 text-lg text-slate-400">
-              KeyRouter handles the tedious parts of working with many AI providers, so you can
-              just keep coding.
-            </p>
+            <Reveal dir="zoom" delay={200}>
+              <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+                Everything a router should do
+              </h1>
+            </Reveal>
+            <Reveal dir="up" delay={320}>
+              <p className="mt-4 text-lg text-slate-400">
+                KeyRouter handles the tedious parts of working with many AI providers, so you can
+                just keep coding.
+              </p>
+            </Reveal>
           </div>
 
           {/* anchor nav */}
           <nav className="mt-10 flex flex-wrap justify-center gap-2">
-            {FEATURES.map((f) => (
-              <Link
-                key={f.id}
-                href={`#${f.id}`}
-                className="rounded-full border border-line bg-ink-900/60 px-3 py-1.5 text-xs font-medium text-slate-400 transition-colors hover:border-accent-500/40 hover:text-accent-300"
-              >
-                {f.title}
-              </Link>
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.id} dir="zoom" delay={400 + i * 60} className="inline-block">
+                <Link
+                  href={`#${f.id}`}
+                  className="inline-flex rounded-full border border-line/60 bg-ink-900/60 px-3 py-1.5 text-xs font-medium text-slate-400 backdrop-blur-md transition-colors hover:text-accent-300"
+                >
+                  {f.title}
+                </Link>
+              </Reveal>
             ))}
           </nav>
 
           {/* bento grid */}
           <div className="mt-12 grid gap-6 md:grid-cols-4">
-            {FEATURES.map((f) => (
-              <section
+            {FEATURES.map((f, i) => (
+              <Reveal
                 key={f.id}
-                id={f.id}
-                className={`scroll-mt-28 ${SPAN_CLASS[f.span] ?? SPAN_CLASS[1]}`}
+                dir={i % 2 === 0 ? "left" : "right"}
+                delay={200 + (i % 3) * 100}
+                className={`${SPAN_CLASS[f.span] ?? SPAN_CLASS[1]}`}
               >
-                <Card className="flex h-full flex-col p-5">
+              <section id={f.id} className="group scroll-mt-28 h-full">
+                <Card className="flex h-full flex-col border-0 p-5">
                   <div className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="material-symbols-outlined kr-icon size-9 shrink-0 rounded-lg border border-line bg-ink-800/60 text-[20px] text-accent-300"
+                      className="material-symbols-outlined kr-icon group-hover:animate-[kr-shake_0.45s_ease-in-out] size-9 shrink-0 rounded-lg bg-ink-800/60 text-[20px] text-accent-300"
                     >
                       {f.icon}
                     </span>
@@ -206,6 +214,7 @@ export default function FeaturesPage() {
                   </div>
                 </Card>
               </section>
+              </Reveal>
             ))}
           </div>
         </Container>

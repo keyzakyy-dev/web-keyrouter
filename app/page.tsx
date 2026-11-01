@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { HeroVisual } from "@/components/HeroVisual";
+import { HeroSection } from "@/components/ui/hero-section";
 import { Reveal } from "@/components/Reveal";
-import { Container, Card } from "@/components/ui";
+import { BentoSlider } from "@/components/ui/bento-slider";
+import { Container, Card, Eyebrow } from "@/components/ui";
 import { InstallBox } from "@/components/InstallBox";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -52,6 +53,12 @@ const FEATURES = [
     icon: "key",
     desc: "Token budgets and request rates per API key, answered with HTTP 429. Share access safely.",
     href: "/features#limits",
+  },
+  {
+    title: "Auto token refresh",
+    icon: "autorenew",
+    desc: "OAuth tokens renew in the background, so you stay signed in — no mid-work re-login.",
+    href: "/features#refresh",
   },
 ];
 
@@ -107,106 +114,65 @@ export default function Home() {
       />
       <Nav />
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-
-          <Container className="relative pb-6 pt-0 md:pb-10 md:pt-16">
-            <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
-              <div className="order-last lg:order-first">
-                <Reveal dir="up">
-                  <h1 className="kr-headline-idle mt-6 text-4xl font-[425] leading-[1.1] tracking-tight text-white md:text-5xl">
-                    One endpoint. All your AI.
-                  </h1>
-                </Reveal>
-                <Reveal dir="up" delay={90}>
-                  <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-400">
-                    One local gateway for all your AI providers. Routes every request to the
-                    best model, falls back automatically, and cuts your token bill.
-                  </p>
-                </Reveal>
-                <Reveal dir="up" delay={180}>
-                  <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <Link
-                      href="/docs/quick-start"
-                      className="group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent-400 to-accent-500 px-3.5 py-2 text-[13px] font-semibold text-ink-950 shadow-lg shadow-accent-500/25 transition-all duration-200 hover:from-accent-300 hover:to-accent-400 hover:shadow-accent-500/40 active:scale-[0.98]"
-                    >
-                      <span className="kr-rocket-shake material-symbols-outlined text-[16px] leading-none">rocket_launch</span>
-                      <span className="kr-display tracking-wide">Start in minutes</span>
-                      <span className="material-symbols-outlined text-[14px] leading-none transition-transform duration-200 group-hover:translate-x-0.5">arrow_forward</span>
-                    </Link>
-                  </div>
-                </Reveal>
-                <Reveal dir="up" delay={270}>
-                <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-800/60 px-3 py-1.5">
-                    <span className="material-symbols-outlined text-[14px] leading-none text-accent-300">new_releases</span>
-                    <span className="font-mono font-semibold text-accent-300">v0.5.112</span>
-                    <span className="text-slate-500">· latest</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-800/60 px-3 py-1.5 text-slate-300">
-                    <span className="material-symbols-outlined text-[14px] leading-none text-accent-300">dns</span>
-                    self-hosted
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-800/60 px-3 py-1.5 text-slate-300">
-                    <span className="material-symbols-outlined text-[14px] leading-none text-accent-300">verified_user</span>
-                    MIT licensed
-                  </span>
-                </div>
-                </Reveal>
-                <Reveal dir="zoom" delay={360}>
-                  <div className="mt-8">
-                    <InstallBox />
-                  </div>
-                </Reveal>
-              </div>
-              <Reveal dir="zoom" delay={150} className="order-first mt-2 lg:order-last">
-                <HeroVisual />
-              </Reveal>
-            </div>
-            <div className="mt-12">
-              <SocialProof />
-            </div>
-          </Container>
-        </section>
+        <HeroSection />
+        <Container className="py-10 md:py-14">
+          <SocialProof />
+        </Container>
 
         {/* Feature grid */}
-        <section className="pt-6 pb-16">
+        <section id="features" className="pt-6 pb-16">
           <Container>
             <Reveal dir="up">
-              <div className="text-center">
-                <h2 className="mt-4 text-2xl font-[425] text-white md:text-3xl">
-                  All your routing, self-hosted
-                </h2>
-                <Link href="/features" className="mt-4 inline-block text-sm font-medium text-accent-300 hover:text-accent-400">
-                  All features →
-                </Link>
+              <div className="flex justify-center">
+                <div className="max-w-xl text-center">
+                  <Reveal dir="zoom" delay={250}>
+                    <h2 className="text-2xl font-[425] text-white md:text-3xl">
+                      All routing, self-hosted
+                    </h2>
+                  </Reveal>
+
+                </div>
               </div>
             </Reveal>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map((f, i) => (
-                <Reveal key={f.title} dir="up" delay={(i % 3) * 90} className="h-full">
-                  <Link href={f.href}>
-                    <Card className="h-full p-6 transition-colors hover:border-accent-500/40">
-                      <span
-                        aria-hidden="true"
-                        className="material-symbols-outlined kr-icon size-10 shrink-0 rounded-xl border border-line bg-ink-800/60 text-[22px] text-accent-300"
+            <BentoSlider>
+              {FEATURES.map((f, i) => {
+                const big = i % 3 === 0 && i < 6;
+                const dir = i % 2 === 0 ? "left" : "right";
+                return (
+                  <Reveal key={f.title} dir={dir} delay={200 + (i % 2) * 120 + i * 40} className={`w-[80%] shrink-0 snap-center sm:w-auto sm:shrink ${big ? "sm:col-span-2" : "sm:h-full"}`}>
+                    <Link href={f.href} className="group block h-full">
+                      <Card
+                        className={`relative h-full overflow-hidden border-0 ${
+                          big ? "p-7 sm:flex sm:items-center sm:gap-6" : "p-6"
+                        }`}
                       >
-                        {f.icon}
-                      </span>
-                      <h3 className="mt-4 text-base font-semibold text-white">{f.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.desc}</p>
-                    </Card>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
+                        <span
+                          aria-hidden="true"
+                          className={`material-symbols-outlined kr-icon group-hover:animate-[kr-shake_0.45s_ease-in-out] shrink-0 rounded-xl bg-ink-800/60 text-accent-300 ${
+                            big ? "size-14 text-[30px]" : "size-10 text-[22px]"
+                          }`}
+                        >
+                          {f.icon}
+                        </span>
+                        <div className="mt-4 sm:mt-0">
+                          <h3 className="text-base font-semibold text-white">{f.title}</h3>
+                          <p className={`mt-2 leading-relaxed text-slate-400 ${big ? "text-[15px]" : "text-sm"}`}>
+                            {f.desc}
+                          </p>
+                        </div>
+                      </Card>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </BentoSlider>
           </Container>
         </section>
 
         {/* CLI / IDE integrations */}
-        <section className="border-t border-line bg-ink-900/40 pt-12 pb-20">
+        <section className="bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--color-ink-900)_40%,transparent)_18%,color-mix(in_srgb,var(--color-ink-900)_40%,transparent)_82%,transparent)] pt-12 pb-20">
           <Container>
-            <Reveal dir="up">
+            <Reveal dir="zoom" delay={250}>
               <div className="mx-auto max-w-2xl text-center">
                 <h2 className="mt-4 text-2xl font-[425] text-white md:text-3xl">
                   CLI & IDE integrations
@@ -220,18 +186,18 @@ export default function Home() {
                 { key: "IDE", label: "Editors" },
                 { key: "Desktop", label: "Desktop apps" },
               ].map((g, i) => (
-                <Reveal key={g.key} dir="up" delay={i * 100}>
+                <Reveal key={g.key} dir="up" delay={350 + i * 150}>
                 <div key={g.key}>
                   <h3 className="font-display text-[15px] font-semibold text-white">{g.label}</h3>
                   <div className="mt-3 flex flex-wrap gap-2.5">
                     {CLI_TOOLS.filter((t) => t.type === g.key).map((t) => (
                       <div
                         key={t.name}
-                        className="flex items-center gap-2.5 rounded-xl border border-line bg-ink-900/60 py-2 pl-2 pr-3.5 transition-colors hover:border-accent-500/40"
+                        className="group flex items-center gap-2.5 rounded-full border border-line/70 bg-ink-950/50 py-2 pl-2 pr-4 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink-900/70"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={t.img} alt="" width={22} height={22} className="size-[22px] shrink-0 rounded object-contain" />
-                        <span className="text-sm font-medium text-slate-200">{t.name}</span>
+                        <img src={t.img} alt="" width={22} height={22} className="size-[22px] shrink-0 rounded object-contain transition-transform duration-200 group-hover:scale-110" />
+                        <span className="text-sm font-medium text-slate-400 transition-colors group-hover:text-accent-500">{t.name}</span>
                       </div>
                     ))}
                   </div>
@@ -244,12 +210,12 @@ export default function Home() {
         </section>
 
         {/* Provider marquee */}
-        <section id="providers" className="scroll-mt-24 border-y border-line bg-ink-900/40 pt-12 pb-20">
+        <section id="providers" className="scroll-mt-24 bg-[linear-gradient(to_bottom,transparent,color-mix(in_srgb,var(--color-ink-900)_40%,transparent)_18%,color-mix(in_srgb,var(--color-ink-900)_40%,transparent)_82%,transparent)] pt-12 pb-20">
           <Container>
-            <Reveal dir="up">
+            <Reveal dir="zoom" delay={250}>
               <div className="mx-auto max-w-2xl text-center">
                 <h2 className="mt-4 text-2xl font-[425] text-white md:text-3xl">
-                  Works with the providers you use
+                  Providers we support
                 </h2>
               </div>
             </Reveal>

@@ -7,6 +7,10 @@
 .kr-icon {
   display: grid;
   place-items: center;
+  line-height: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: auto;
 }
 
 .material-symbols-outlined {
@@ -20,6 +24,20 @@
 }
 .kr-dash {
   animation: kr-dash 1.6s linear infinite;
+}
+
+@keyframes kr-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-2px) rotate(-4deg); }
+  40% { transform: translateX(2px) rotate(4deg); }
+  60% { transform: translateX(-1.5px) rotate(-3deg); }
+  80% { transform: translateX(1.5px) rotate(3deg); }
+}
+@keyframes kr-shake-soft {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.8px); }
+  50% { transform: translateX(0.8px); }
+  75% { transform: translateX(-0.4px); }
 }
 
 /* Electric edge beam (ported from keyrouter usage topology) */
@@ -136,12 +154,12 @@ html:not(.dark) .kr-headline-idle {
    near-black neutral dark. */
 
 :root {
-  --t-ink-950: #f2f0e9;
-  --t-ink-900: #faf8f2;
-  --t-ink-800: #f4f1e9;
-  --t-ink-700: #ebe7db;
-  --t-ink-600: #dcd7ca;
-  --t-line: #dcd7ca;
+  --t-ink-950: #dddcd4;
+  --t-ink-900: #e4e3db;
+  --t-ink-800: #dfddd3;
+  --t-ink-700: #d5d2c4;
+  --t-ink-600: #c4c1b2;
+  --t-line: #c4c1b2;
   --t-accent-300: #3f3f46;
   --t-accent-400: #525252;
   --t-accent-500: #404040;
@@ -159,6 +177,9 @@ html:not(.dark) .kr-headline-idle {
   --t-accent-400: #f59e0b;
   --t-accent-500: #fbbf24;
   --t-accent-600: #f59e0b;
+  --glow-a: rgba(255, 255, 255, 0.35);
+  --glow-b: rgba(255, 255, 255, 0.15);
+  --glow-c: rgba(255, 255, 255, 0.07);
 }
 
 @theme {
@@ -195,6 +216,9 @@ html:not(.dark) {
   --color-slate-500: #8a857a;
   --color-slate-600: #a3a09a;
   --color-slate-700: #dcd7ca;
+  --glow-a: rgba(60, 60, 60, 0.45);
+  --glow-b: rgba(60, 60, 60, 0.22);
+  --glow-c: rgba(60, 60, 60, 0.10);
 }
 html:not(.dark) .text-white {
   color: #1a1a1a;
@@ -202,6 +226,21 @@ html:not(.dark) .text-white {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 /* Allow long inline code in docs to wrap instead of overflowing on small screens. */
@@ -251,11 +290,18 @@ html {
 .kr-drawer {
   animation: kr-slide-in 0.25s ease-out;
 }
+.kr-drawer-right {
+  animation: kr-slide-in-right 0.25s ease-out;
+}
 .kr-overlay {
   animation: kr-fade-in 0.2s ease-out;
 }
 @keyframes kr-slide-in {
   from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes kr-slide-in-right {
+  from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
 @keyframes kr-fade-in {
@@ -265,6 +311,9 @@ html {
 .kr-drawer-closing {
   animation: kr-slide-out 0.25s ease-in forwards;
 }
+.kr-drawer-right-closing {
+  animation: kr-slide-out-right 0.25s ease-in forwards;
+}
 .kr-overlay-closing {
   animation: kr-fade-out 0.2s ease-in forwards;
 }
@@ -272,12 +321,16 @@ html {
   from { transform: translateX(0); }
   to { transform: translateX(-100%); }
 }
+@keyframes kr-slide-out-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
 @keyframes kr-fade-out {
   from { opacity: 1; }
   to { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kr-drawer, .kr-overlay, .kr-drawer-closing, .kr-overlay-closing { animation: none; }
+  .kr-drawer, .kr-overlay, .kr-drawer-closing, .kr-overlay-closing, .kr-drawer-right, .kr-drawer-right-closing { animation: none; }
 }
 
 /* Hero background: dotted pattern matching the mockup node, fading out
@@ -364,4 +417,82 @@ button:not(:disabled) {
   color: var(--color-slate-200);
   font-weight: 600;
   font-family: var(--font-space-grotesk);
+}
+
+@keyframes kr-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 18px var(--glow-a)) drop-shadow(0 0 45px var(--glow-b)); }
+  50% { filter: drop-shadow(0 0 10px var(--glow-b)) drop-shadow(0 0 28px var(--glow-c)); }
+}
+.kr-glow-pulse { animation: kr-glow-pulse 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .kr-glow-pulse { animation: none; }
+}
+.kr-wipe {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 75%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 25%, transparent 75%, transparent 100%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: kr-wipe-move 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.kr-wipe.kr-glow-pulse {
+  animation:
+    kr-wipe-move 6s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    kr-glow-pulse 4s ease-in-out 6s infinite;
+}
+@keyframes kr-wipe-move {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    filter: blur(6px);
+  }
+  40% {
+    -webkit-mask-position: 50% 0;
+    mask-position: 50% 0;
+    filter: blur(0);
+  }
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+    filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-wipe {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    filter: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes appear-zoom {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-appear { animation: appear 0.5s ease-out forwards; }
+.animate-appear-zoom { animation: appear-zoom 0.5s ease-out forwards; }
+.kr-glow-pulse.animate-appear {
+  animation: appear 0.5s ease-out forwards, kr-glow-pulse 4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-appear, .animate-appear-zoom { animation: none; opacity: 1; transform: none; }
 }

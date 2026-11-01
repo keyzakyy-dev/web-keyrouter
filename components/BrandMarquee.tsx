@@ -2,10 +2,20 @@
 
 import providers from "@/data/providers.json";
 
+const SHORT_NAMES: Record<string, string> = {
+  "Zai GLM Coding": "GLM Coding",
+  "Zai GLM": "GLM",
+  "MiniMax Code (Global)": "MiniMax",
+  "MiniMax Code": "MiniMax",
+  "xAI (Grok)": "xAI",
+};
+
+const shorten = (name: string) => SHORT_NAMES[name] ?? name;
+
 export function BrandMarquee() {
   const items = providers.tiers.flatMap((t) =>
     t.providers.filter((p) => p.image).map((p) => ({
-      name: p.name,
+      name: shorten(p.name),
       img: `/providers/${p.image}.png`,
     }))
   );

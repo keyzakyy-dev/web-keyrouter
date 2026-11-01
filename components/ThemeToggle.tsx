@@ -15,8 +15,15 @@ export function ThemeToggle() {
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={() => {
         const next = !dark;
-        document.documentElement.classList.toggle("dark", next);
         localStorage.setItem("kr-theme", next ? "dark" : "light");
+        const apply = () => document.documentElement.classList.toggle("dark", next);
+        // @ts-ignore
+        if (document.startViewTransition) {
+          // @ts-ignore
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
         setDark(next);
       }}
       className="rounded-md p-2 text-slate-400 transition-colors hover:bg-ink-800 hover:text-accent-300"

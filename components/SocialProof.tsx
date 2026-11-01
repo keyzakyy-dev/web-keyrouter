@@ -18,7 +18,7 @@ export async function SocialProof() {
   // ponytail: npm package "keyrouter" is not published yet, so weekly
   // downloads are omitted until the package exists. Add here when it does.
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
+    <div className="flex animate-appear flex-wrap items-center justify-center gap-2 text-sm" style={{ animationDelay: "500ms" }}>
       <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-800/60 px-3.5 py-1.5 text-slate-300">
         <span className="material-symbols-outlined text-[15px] leading-none text-accent-300">verified_user</span>
         <span>

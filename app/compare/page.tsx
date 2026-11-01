@@ -1,4 +1,5 @@
-import { Container, Eyebrow, Card } from "@/components/ui";
+import { Container, Card } from "@/components/ui";
+import { Reveal } from "@/components/Reveal";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
@@ -51,40 +52,46 @@ export default function ComparePage() {
   return (
     <>
       <Nav />
-      <main>
+      <main className="pt-24">
         <Container className="py-16">
-          <Eyebrow>Compare</Eyebrow>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
-            KeyRouter vs. wiring providers by hand
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-slate-400">
-            If you use coding tools across several AI providers, you're managing keys,
-            endpoints and quotas manually. KeyRouter replaces that with one self-hosted
-            layer.
-          </p>
+          <Reveal dir="zoom" delay={280}>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white md:text-4xl">
+              KeyRouter vs. wiring providers by hand
+            </h1>
+          </Reveal>
+          <Reveal dir="up" delay={400}>
+            <p className="mt-4 max-w-2xl text-lg text-slate-400">
+              If you use coding tools across several AI providers, you're managing keys,
+              endpoints and quotas manually. KeyRouter replaces that with one self-hosted
+              layer.
+            </p>
+          </Reveal>
 
+          <Reveal dir="up" delay={520}>
           <Card className="mt-12 overflow-x-auto scroll-thin">
-            <table className="w-full min-w-[640px] text-left text-sm">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-line">
+                <tr className="border-b border-line bg-ink-900/40">
                   <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Trait</th>
-                  <th className="px-6 py-4 text-slate-400">Manual API keys</th>
-                  <th className="px-6 py-4 text-accent-300">KeyRouter</th>
+                  <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Manual API keys</th>
+                  <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-accent-300">KeyRouter</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {ROWS.map((r) => (
-                  <tr key={r.trait}>
-                    <td className="px-6 py-4 font-medium text-white">{r.trait}</td>
-                    <td className="px-6 py-4 text-slate-400">{r.manual}</td>
-                    <td className="px-6 py-4 text-slate-200">{r.keyrouter}</td>
+                  <tr key={r.trait} className="group transition-colors duration-150 hover:bg-ink-900/40">
+                    <td className="whitespace-nowrap px-6 py-5 font-semibold text-white">{r.trait}</td>
+                    <td className="px-6 py-5 text-slate-400 transition-colors group-hover:text-slate-300">{r.manual}</td>
+                    <td className="border-l border-line/60 bg-accent-500/[0.04] px-6 py-5 text-slate-200">{r.keyrouter}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </Card>
+          </Reveal>
 
-          <div className="mt-12 rounded-2xl border border-line bg-ink-900/60 p-8">
+          <Reveal dir="up" delay={640}>
+          <div className="mt-12 rounded-2xl border border-line/60 bg-ink-900/60 p-8 backdrop-blur-md">
             <h2 className="text-lg font-semibold text-white">Why not a managed gateway?</h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">
               Managed gateways add a monthly fee, a middleman for your keys, and a cloud
@@ -92,6 +99,7 @@ export default function ComparePage() {
               traffic never leave your infrastructure.
             </p>
           </div>
+          </Reveal>
         </Container>
       </main>
       <Footer />
