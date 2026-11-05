@@ -1,11 +1,11 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = {
-  title: "Connect a provider",
-  description:
-    "How to connect Anthropic, OpenAI, Gemini, Cursor and more providers to KeyRouter.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/connect-provider/" },
-};
+export const metadata = pageMeta(
+  "Connect a Provider – Claude, Gemini, Kimi, GLM & More",
+  "How to connect Anthropic, OpenAI, Gemini, Cursor and more providers to KeyRouter.",
+  "/docs/connect-provider/",
+);
 
 export default function ConnectProviderPage() {
   return (

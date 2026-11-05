@@ -1,13 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import { Card } from "@/components/ui";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ToolConfigurator } from "@/components/ToolConfigurator";
 
-export const metadata = {
-  title: "Quick start",
-  description:
-    "Get started with KeyRouter in minutes: install, open the dashboard, connect a provider and route traffic.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/quick-start/" },
-};
+export const metadata = pageMeta(
+  "Quick Start – Run KeyRouter in 5 Minutes",
+  "Get started with KeyRouter in minutes: install, open the dashboard, connect a provider and route traffic.",
+  "/docs/quick-start/",
+);
 
 type Step = {
   title: string;

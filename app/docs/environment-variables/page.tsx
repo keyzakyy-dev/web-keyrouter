@@ -1,12 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/CodeBlock";
 import env from "@/data/env-vars.json";
 
-export const metadata = {
-  title: "Environment variables",
-  description:
-    "All environment variables for KeyRouter: base URLs, API keys and routing config.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/environment-variables/" },
-};
+export const metadata = pageMeta(
+  "Environment Variables – PORT, JWT_SECRET, DATA_DIR & More",
+  "All environment variables for KeyRouter: base URLs, API keys and routing config.",
+  "/docs/environment-variables/",
+);
 
 const VARS = env.vars as { name: string; required: string; desc: string }[];
 

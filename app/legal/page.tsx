@@ -1,12 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import { Container, Eyebrow, Card } from "@/components/ui";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
-export const metadata = {
-  title: "Legal",
-  description: "Legal: MIT license, terms and attribution for KeyRouter.",
-  alternates: { canonical: "https://router.keyzakyy.com/legal/" },
-};
+export const metadata = pageMeta(
+  "License, Terms & Attribution",
+  "Legal: MIT license, terms and attribution for KeyRouter.",
+  "/legal/",
+);
 
 export default function LegalPage() {
   return (

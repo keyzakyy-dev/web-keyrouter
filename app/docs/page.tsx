@@ -1,13 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Card } from "@/components/ui";
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = {
-  title: "Documentation",
-  description:
-    "KeyRouter documentation: getting started, installation, provider setup, CLI reference, security, and links to the full repo docs.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/" },
-};
+export const metadata = pageMeta(
+  "Documentation – Install, Configure & Deploy",
+  "KeyRouter documentation: getting started, installation, provider setup, CLI reference, security, and links to the full repo docs.",
+  "/docs/",
+);
 
 const GROUPS = [
   {

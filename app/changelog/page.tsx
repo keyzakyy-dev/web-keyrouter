@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Container, Eyebrow } from "@/components/ui";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -87,11 +88,11 @@ function EntryBody({ lines }: { lines: string[] }) {
   );
 }
 
-export const metadata = {
-  title: "Changelog",
-  description: "Release notes and version history for KeyRouter.",
-  alternates: { canonical: "https://router.keyzakyy.com/changelog/" },
-};
+export const metadata = pageMeta(
+  "Changelog – Release Notes & Version History",
+  "Release notes and version history for KeyRouter.",
+  "/changelog/",
+);
 
 export default function ChangelogPage() {
   const entries = parseChangelog();

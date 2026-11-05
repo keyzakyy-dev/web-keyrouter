@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import { Container, Card } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
 import { Nav } from "@/components/Nav";
@@ -41,12 +42,11 @@ const ROWS = [
   },
 ];
 
-export const metadata = {
-  title: "Compare",
-  description:
-    "KeyRouter vs direct provider APIs and other AI gateways — multi-account pooling, automatic fallback, token savings.",
-  alternates: { canonical: "https://router.keyzakyy.com/compare/" },
-};
+export const metadata = pageMeta(
+  "KeyRouter vs LiteLLM, new-api & Manual API Keys",
+  "KeyRouter vs direct provider APIs and other AI gateways — multi-account pooling, automatic fallback, token savings.",
+  "/compare/",
+);
 
 export default function ComparePage() {
   return (

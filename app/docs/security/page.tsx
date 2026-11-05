@@ -1,11 +1,11 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = {
-  title: "Security",
-  description:
-    "How KeyRouter handles secrets, encryption, prompt injection controls and access control.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/security/" },
-};
+export const metadata = pageMeta(
+  "Security & Hardening Guide",
+  "How KeyRouter handles secrets, encryption, prompt injection controls and access control.",
+  "/docs/security/",
+);
 
 export default function SecurityPage() {
   return (

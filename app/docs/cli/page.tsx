@@ -1,12 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/CodeBlock";
 import cli from "@/data/cli.json";
 
-export const metadata = {
-  title: "CLI reference",
-  description:
-    "Reference for the keyrouter CLI: connect providers, manage routing, run the local gateway.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/cli/" },
-};
+export const metadata = pageMeta(
+  "CLI Reference – connect, show & Server Commands",
+  "Reference for the keyrouter CLI: connect providers, manage routing, run the local gateway.",
+  "/docs/cli/",
+);
 
 const GROUPS = cli.groups as { title: string; commands: { cmd: string; desc: string }[] }[];
 

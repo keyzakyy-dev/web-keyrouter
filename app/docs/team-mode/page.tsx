@@ -1,10 +1,11 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = {
-  title: "Team mode",
-  description: "Share KeyRouter with your team: organization rules, quotas and per-key limits.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/team-mode/" },
-};
+export const metadata = pageMeta(
+  "Team Mode – Share One KeyRouter With Your Team",
+  "Share KeyRouter with your team: organization rules, quotas and per-key limits.",
+  "/docs/team-mode/",
+);
 
 export default function TeamModePage() {
   return (

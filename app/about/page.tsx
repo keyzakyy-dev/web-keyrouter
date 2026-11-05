@@ -1,13 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import { Container, Eyebrow, Card } from "@/components/ui";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
-export const metadata = {
-  title: "About",
-  description:
-    "Learn about KeyRouter, the self-hosted AI gateway that unifies 40+ providers behind one OpenAI/Claude-compatible endpoint.",
-  alternates: { canonical: "https://router.keyzakyy.com/about/" },
-};
+export const metadata = pageMeta(
+  "About KeyRouter – Open-source Self-hosted AI Router",
+  "Learn about KeyRouter, the self-hosted AI gateway that unifies 40+ providers behind one OpenAI/Claude-compatible endpoint.",
+  "/about/",
+);
 
 export default function AboutPage() {
   return (

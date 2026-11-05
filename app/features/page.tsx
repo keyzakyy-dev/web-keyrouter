@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container, Card } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
@@ -142,12 +143,11 @@ const FEATURES: {
   },
 ];
 
-export const metadata = {
-  title: "Features",
-  description:
-    "KeyRouter features: token saving, 3-tier fallback, format translation, multi-account, quota tracking, per-key model access.",
-  alternates: { canonical: "https://router.keyzakyy.com/features/" },
-};
+export const metadata = pageMeta(
+  "Features – Token Saver, Smart Fallback & Multi-account Routing",
+  "KeyRouter features: token saving, 3-tier fallback, format translation, multi-account, quota tracking, per-key model access.",
+  "/features/",
+);
 
 export default function FeaturesPage() {
   return (

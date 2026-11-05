@@ -11,7 +11,7 @@ import { BrandMarquee } from "@/components/BrandMarquee";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "KeyRouter - One endpoint. All your AI.",
+  title: "KeyRouter – Self-Hosted AI Router: One Endpoint for Every AI Provider",
   description:
     "Self-hosted AI router that unifies 40+ providers and 100+ models behind one OpenAI/Claude-compatible endpoint. Automatic fallback, token savings, no cloud lock-in.",
   alternates: { canonical: "https://router.keyzakyy.com/" },

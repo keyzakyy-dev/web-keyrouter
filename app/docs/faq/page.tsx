@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/seo";
 const FAQS = [
   {
     q: "Do I need an account or cloud service?",
@@ -33,16 +34,29 @@ const FAQS = [
   },
 ];
 
-export const metadata = {
-  title: "FAQ",
-  description:
-    "Frequently asked questions about KeyRouter: pricing, self-hosting, providers and privacy.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/faq/" },
+export const metadata = pageMeta(
+  "FAQ – Pricing, Providers, Privacy & Self-hosting",
+  "Frequently asked questions about KeyRouter: pricing, self-hosting, providers and privacy.",
+  "/docs/faq/",
+);
+
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 export default function FaqPage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
+      />
       <h1 className="text-3xl font-bold tracking-tight text-white">FAQ</h1>
       <p className="mt-4 text-lg text-slate-400">
         Common questions, answered directly.

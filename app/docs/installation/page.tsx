@@ -1,10 +1,11 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/CodeBlock";
 
-export const metadata = {
-  title: "Installation",
-  description: "Install KeyRouter: npx, npm global, Docker, or prebuilt binaries.",
-  alternates: { canonical: "https://router.keyzakyy.com/docs/installation/" },
-};
+export const metadata = pageMeta(
+  "Install KeyRouter – npx, npm, Docker or Source",
+  "Install KeyRouter: npx, npm global, Docker, or prebuilt binaries.",
+  "/docs/installation/",
+);
 
 export default function InstallationPage() {
   return (
