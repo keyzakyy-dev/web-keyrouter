@@ -55,7 +55,7 @@ export const viewport: Viewport = {
   themeColor: "#06090f",
 };
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('kr-theme');var d;if(t==='light'||t==='dark'){d=t==='dark';}else{d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;}document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('kr-theme');var d;if(t==='light'||t==='dark'){d=t==='dark';}else{d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;}document.documentElement.classList.toggle('dark',d);var l=document.createElement('link');l.rel='preload';l.as='image';l.setAttribute('fetchpriority','high');l.href=d?'/hero-keyrouter-dark.png':'/hero-keyrouter-light.png';document.head.appendChild(l);}catch(e){}})();`;
 
 export default function RootLayout({
   children,
