@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
-/* Material Symbols sit in a box. The .material-symbols-outlined class is
+/* Material Symbols: self-hosted subset (40 icon names, 11 KB).
+   Regenerate: css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0
+               &icon_names=<names>&display=swap  -> save woff2 to public/fonts/.
+   Falls back to tofu if a new icon name is not in the subset — add it there. */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+/* Material Symbols sit in a box. This class is
    unlayered and sets display:inline-block, which beats Tailwind's layered
    `grid`/`place-items-center` utilities. This unlayered rule (declared after
    the material-symbols import) wins, so the glyph centers in the box. */
@@ -14,6 +26,16 @@
 }
 
 .material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
   font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 20;
 }
 

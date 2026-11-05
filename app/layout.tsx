@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
-import "material-symbols/outlined.css";
 import "@fontsource-variable/tasa-orbiter";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
