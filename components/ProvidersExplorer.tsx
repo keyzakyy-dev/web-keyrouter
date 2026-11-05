@@ -95,6 +95,7 @@ export function ProvidersExplorer() {
                         alt=""
                         width={28}
                         height={28}
+                        loading="lazy"
                         className="h-7 w-7 shrink-0 rounded-md object-contain"
                       />
                     )}

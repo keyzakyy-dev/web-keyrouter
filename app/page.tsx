@@ -196,7 +196,7 @@ export default function Home() {
                         className="group flex items-center gap-2.5 rounded-full border border-line/70 bg-ink-950/50 py-2 pl-2 pr-4 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink-900/70"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={t.img} alt="" width={22} height={22} className="size-[22px] shrink-0 rounded object-contain transition-transform duration-200 group-hover:scale-110" />
+                        <img src={t.img} alt="" width={22} height={22} loading="lazy" className="size-[22px] shrink-0 rounded object-contain transition-transform duration-200 group-hover:scale-110" />
                         <span className="text-sm font-medium text-slate-400 transition-colors group-hover:text-accent-500">{t.name}</span>
                       </div>
                     ))}

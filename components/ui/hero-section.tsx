@@ -105,7 +105,7 @@ export function HeroSection() {
               alt="KeyRouter dashboard showing connected AI providers"
               width={1304}
               height={774}
-              priority
+              fetchPriority="high"
               className="h-auto w-full animate-appear rounded-3xl opacity-0" style={{ animationDelay: "700ms" }}
             />
           </div>

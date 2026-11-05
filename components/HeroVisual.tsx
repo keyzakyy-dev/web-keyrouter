@@ -184,6 +184,7 @@ export function HeroVisual() {
                 <img
                   src={p.img}
                   alt=""
+                  loading="lazy"
                   className={`size-5 shrink-0 object-contain ${
                     active ? "rounded" : ""
                   }`}

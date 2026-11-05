@@ -29,7 +29,7 @@ export function RoutingDiagram() {
           {TOOLS.map((t) => (
             <li key={t.name} className="flex items-center gap-3 py-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.img} alt="" width={22} height={22} className="h-[22px] w-[22px] shrink-0 rounded object-contain" />
+              <img src={t.img} alt="" width={22} height={22} loading="lazy" className="h-[22px] w-[22px] shrink-0 rounded object-contain" />
               <span className="kr-display text-sm text-slate-300">{t.name}</span>
               <span className="ml-auto text-xs text-slate-600">connected</span>
             </li>

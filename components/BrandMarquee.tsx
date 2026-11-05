@@ -26,7 +26,7 @@ export function BrandMarquee() {
       {items.map((it) => (
         <span key={it.name + key} className="flex items-center gap-2.5 whitespace-nowrap font-display text-lg font-medium tracking-tight text-slate-400">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={it.img} alt="" width={24} height={24} className="h-6 w-6 rounded object-contain" />
+          <img src={it.img} alt="" width={24} height={24} loading="lazy" className="h-6 w-6 rounded object-contain" />
           {it.name}
         </span>
       ))}
