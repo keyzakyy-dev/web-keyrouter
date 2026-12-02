@@ -84,7 +84,7 @@ export function HeroSection() {
       <FloatingProviders variant="home" />
 
 
-      <div className="mx-auto flex max-w-[80rem] flex-col items-center gap-9 text-center sm:gap-11">
+      <div className="relative z-10 mx-auto flex max-w-[80rem] flex-col items-center gap-9 text-center sm:gap-11">
         <div className="max-w-5xl">
           <h1
             className={`${wipeDone ? "kr-glow-pulse" : "kr-wipe kr-glow-pulse"} text-4xl leading-[1.04] tracking-[-0.04em] text-white sm:text-6xl md:text-7xl`}

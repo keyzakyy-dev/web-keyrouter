@@ -133,61 +133,26 @@
 }
 .kr-float { animation: kr-float 6s ease-in-out infinite; }
 
-/* Floating provider logos (features hero) */
-@keyframes kr-provider-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) rotate(var(--kr-rot, 0deg));
-  }
-  33% {
-    transform: translate3d(6px, -12px, 0) rotate(calc(var(--kr-rot, 0deg) + 3deg));
-  }
-  66% {
-    transform: translate3d(-6px, -20px, 0) rotate(calc(var(--kr-rot, 0deg) - 2deg));
-  }
-}
-.kr-provider-float {
-  animation: kr-provider-float var(--kr-dur, 9s) ease-in-out infinite;
-  animation-delay: var(--kr-delay, 0s);
-  will-change: transform;
-}
-
-/* Entrance: tiles swipe in from their own side (left tiles from the left,
-   right tiles from the right) while fading in. */
-@keyframes kr-provider-swipe {
-  0% {
-    opacity: 0;
-    transform: translate3d(var(--kr-enter-x, -60px), var(--kr-enter-y, 0px), 0);
-    filter: blur(var(--kr-enter-blur, 6px));
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-    filter: none;
-  }
-}
-.kr-provider-enter {
-  display: block;
-  animation: kr-provider-swipe 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--kr-enter-delay, 0ms);
+/* Provider galaxy (home + features hero). FloatingProviders owns the spiral
+   layout, the reveal wave, the wobble and the scroll scrub and writes
+   transform/opacity inline every frame, so the tiles are hidden until the
+   first frame instead of stacking at the centre before hydration. */
+.kr-galaxy-card {
+  width: var(--kr-card-base, 64px);
+  height: var(--kr-card-base, 64px);
+  opacity: 0;
   will-change: transform, opacity, filter;
 }
-
-/* Parallax: JS writes the scroll offset into --kr-scroll; each tile has its
-   own --kr-depth so the logos drift at different speeds while scrolling. */
-.kr-parallax {
-  transform: translate3d(0, calc(var(--kr-scroll, 0px) * var(--kr-depth, 0)), 0);
-  will-change: transform;
+/* The yellow comets carry a soft glow so the spiral motion reads without a
+   resting guide line. */
+.kr-galaxy-pulse {
+  filter: drop-shadow(0 0 2px color-mix(in srgb, currentColor 100%, transparent))
+    drop-shadow(0 0 8px color-mix(in srgb, currentColor 80%, transparent))
+    drop-shadow(0 0 20px color-mix(in srgb, currentColor 55%, transparent));
 }
 @media (prefers-reduced-motion: reduce) {
-  .kr-provider-enter {
-    animation: none;
-  }
-  .kr-provider-float {
-    animation: none;
-  }
-  .kr-parallax {
-    transform: none;
+  .kr-galaxy-card {
+    will-change: auto;
   }
 }
 @keyframes kr-callout-glow {
@@ -244,6 +209,7 @@ html:not(.dark) .kr-headline-idle {
   --t-accent-400: #525252;
   --t-accent-500: #404040;
   --t-accent-600: #262626;
+  --kr-tile-shadow: rgba(24, 24, 20, 0.16);
 }
 
 .dark {
@@ -260,6 +226,7 @@ html:not(.dark) .kr-headline-idle {
   --glow-a: rgba(255, 255, 255, 0.35);
   --glow-b: rgba(255, 255, 255, 0.15);
   --glow-c: rgba(255, 255, 255, 0.07);
+  --kr-tile-shadow: rgba(0, 0, 0, 0.7);
 }
 
 @theme {
