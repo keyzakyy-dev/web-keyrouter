@@ -1,4 +1,13 @@
 import Link from "next/link";
+import {
+  ArrowLeftRight,
+  ArrowRightLeft,
+  Gauge,
+  KeyRound,
+  Minimize2,
+  RefreshCw,
+  Users,
+} from "lucide-react";
 import { HeroSection } from "@/components/ui/hero-section";
 import { Reveal } from "@/components/Reveal";
 import { BentoSlider } from "@/components/ui/bento-slider";
@@ -20,44 +29,44 @@ export const metadata: Metadata = {
 const FEATURES = [
   {
     title: "RTK Token Saver",
-    icon: "compress",
+    icon: Minimize2,
     desc: "Compresses git diff, grep and ls output before it reaches the model, cutting input tokens by 20–40% per request.",
     href: "/features#rtk",
   },
   {
     title: "Smart 3-tier fallback",
-    icon: "swap_horiz",
+    icon: ArrowLeftRight,
     desc: "Moves subscription → cheap → free automatically. No downtime when a quota or budget runs out.",
     href: "/features#fallback",
   },
   {
     title: "Format translation",
-    icon: "sync_alt",
+    icon: ArrowRightLeft,
     desc: "One endpoint speaking OpenAI, Claude, Gemini, Cursor, Kiro and Vertex. Point any tool at it and go.",
     href: "/features#translation",
   },
   {
     title: "Multi-account",
-    icon: "group",
+    icon: Users,
     desc: "Spread requests across several accounts per provider for more headroom and redundancy.",
     href: "/features#multi-account",
   },
   {
     title: "Quota tracking",
-    icon: "data_usage",
+    icon: Gauge,
     desc: "See exactly how much of each subscription is left, so you use it before it resets.",
     href: "/features#quota",
   },
   {
     title: "Per-key limits",
-    icon: "key",
+    icon: KeyRound,
     desc: "Token budgets and request rates per API key, answered with HTTP 429. Share access safely.",
     href: "/features#limits",
   },
   {
     title: "Auto token refresh",
-    icon: "autorenew",
-    desc: "OAuth tokens renew in the background, so you stay signed in — no mid-work re-login.",
+    icon: RefreshCw,
+    desc: "OAuth tokens renew in the background, so you stay signed in, with no mid-work re-login.",
     href: "/features#refresh",
   },
 ];
@@ -148,11 +157,11 @@ export default function Home() {
                       >
                         <span
                           aria-hidden="true"
-                          className={`material-symbols-outlined kr-icon group-hover:animate-[kr-shake_0.45s_ease-in-out] shrink-0 rounded-xl bg-ink-800/60 text-accent-300 ${
-                            big ? "size-14 text-[30px]" : "size-10 text-[22px]"
+                          className={`grid shrink-0 place-items-center rounded-xl bg-ink-800/60 text-accent-300 group-hover:animate-[kr-shake_0.45s_ease-in-out] ${
+                            big ? "size-14" : "size-10"
                           }`}
                         >
-                          {f.icon}
+                          <f.icon size={big ? 30 : 22} strokeWidth={1.75} />
                         </span>
                         <div className="mt-4 sm:mt-0">
                           <h3 className="text-base font-semibold text-white">{f.title}</h3>

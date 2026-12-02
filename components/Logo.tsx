@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { KEYROUTER_VERSION } from "@/lib/version";
 
 // Brand glyph = Material "route" path, copied verbatim from the
 // keyrouter repo's public/favicon.svg + public/icons/icon-192.svg.
@@ -45,7 +46,7 @@ export function Logo({
         <span className="flex flex-col leading-tight">
           {showVersion && (
             <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-              v0.5.112
+              {KEYROUTER_VERSION}
             </span>
           )}
         </span>

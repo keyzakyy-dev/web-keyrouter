@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { FloatingProviders } from "@/components/FloatingProviders";
 
 function CopyBox({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
@@ -80,6 +80,8 @@ export function HeroSection() {
     <section className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden rounded-b-xl bg-[linear-gradient(to_bottom,var(--color-ink-950),var(--color-ink-950)_50%,var(--color-ink-800)_88%)] px-5 pb-0 pt-32 sm:pt-40">
       <div className="pointer-events-none absolute inset-0 -z-10 h-[600px] opacity-50 [background-image:linear-gradient(to_right,color-mix(in_srgb,var(--color-line)_65%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-line)_65%,transparent)_1px,transparent_1px)] [background-size:6rem_5rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]" />
       <div className="pointer-events-none absolute left-1/2 top-[calc(100%-150px)] -z-10 h-[600px] w-[140%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,var(--color-ink-950)_82%,transparent)] opacity-90" />
+
+      <FloatingProviders variant="home" />
 
 
       <div className="mx-auto flex max-w-[80rem] flex-col items-center gap-9 text-center sm:gap-11">

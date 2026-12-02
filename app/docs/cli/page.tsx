@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import { Terminal } from "lucide-react";
 import { CodeBlock } from "@/components/CodeBlock";
 import cli from "@/data/cli.json";
 
@@ -21,7 +22,7 @@ export default function CliPage() {
       {GROUPS.map((g) => (
         <section key={g.title} className="mt-10">
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">terminal</span>
+            <Terminal size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             {g.title}
           </h2>
           <div className="mt-4 space-y-4">

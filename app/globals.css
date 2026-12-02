@@ -1,28 +1,15 @@
 @import "tailwindcss";
 
-/* Material Symbols: self-hosted subset (40 icon names, 11 KB).
-   Regenerate: css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,300,0,0
-               &icon_names=<names>&display=swap  -> save woff2 to public/fonts/.
-   Falls back to tofu if a new icon name is not in the subset — add it there. */
+/* Material Symbols: self-hosted subset. Only the header nav still uses it
+   (cloud, widgets, compare_arrows); all other icons are lucide-react SVGs.
+   Regenerate from css2?family=Material+Symbols+Outlined with &icon_names=<names>
+   if a nav icon is added or changed. */
 @font-face {
   font-family: "Material Symbols Outlined";
   font-style: normal;
   font-weight: 300;
   font-display: swap;
   src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
-}
-
-/* Material Symbols sit in a box. This class is
-   unlayered and sets display:inline-block, which beats Tailwind's layered
-   `grid`/`place-items-center` utilities. This unlayered rule (declared after
-   the material-symbols import) wins, so the glyph centers in the box. */
-.kr-icon {
-  display: grid;
-  place-items: center;
-  line-height: 1;
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  will-change: auto;
 }
 
 .material-symbols-outlined {
@@ -37,6 +24,19 @@
   word-wrap: normal;
   direction: ltr;
   font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 20;
+}
+
+/* Material Symbols that sit inside a fixed-size box. Declared *after*
+   .material-symbols-outlined: both rules are unlayered and have the same
+   specificity, so display:grid here must win over display:inline-block
+   above. The grid then centers the glyph both horizontally and vertically. */
+.kr-icon {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: auto;
 }
 
 @keyframes kr-dash {
@@ -132,6 +132,64 @@
   50% { transform: translateY(-8px); }
 }
 .kr-float { animation: kr-float 6s ease-in-out infinite; }
+
+/* Floating provider logos (features hero) */
+@keyframes kr-provider-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--kr-rot, 0deg));
+  }
+  33% {
+    transform: translate3d(6px, -12px, 0) rotate(calc(var(--kr-rot, 0deg) + 3deg));
+  }
+  66% {
+    transform: translate3d(-6px, -20px, 0) rotate(calc(var(--kr-rot, 0deg) - 2deg));
+  }
+}
+.kr-provider-float {
+  animation: kr-provider-float var(--kr-dur, 9s) ease-in-out infinite;
+  animation-delay: var(--kr-delay, 0s);
+  will-change: transform;
+}
+
+/* Entrance: tiles swipe in from their own side (left tiles from the left,
+   right tiles from the right) while fading in. */
+@keyframes kr-provider-swipe {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--kr-enter-x, -60px), var(--kr-enter-y, 0px), 0);
+    filter: blur(var(--kr-enter-blur, 6px));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+}
+.kr-provider-enter {
+  display: block;
+  animation: kr-provider-swipe 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--kr-enter-delay, 0ms);
+  will-change: transform, opacity, filter;
+}
+
+/* Parallax: JS writes the scroll offset into --kr-scroll; each tile has its
+   own --kr-depth so the logos drift at different speeds while scrolling. */
+.kr-parallax {
+  transform: translate3d(0, calc(var(--kr-scroll, 0px) * var(--kr-depth, 0)), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-provider-enter {
+    animation: none;
+  }
+  .kr-provider-float {
+    animation: none;
+  }
+  .kr-parallax {
+    transform: none;
+  }
+}
 @keyframes kr-callout-glow {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent-500) 0%, transparent); }
   50% { box-shadow: 0 0 30px 2px color-mix(in srgb, var(--color-accent-500) 35%, transparent); }
@@ -381,6 +439,21 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-space-grotesk), "Space Grotesk", -apple-system,
     BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
 }
+
+/* Section jump-nav (/features). Sits just below the floating header and slides
+   up into the header's spot when the header hides on scroll. */
+.kr-section-nav {
+  top: 5rem;
+  transition: top 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-nav-hidden="true"] .kr-section-nav {
+  top: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kr-section-nav {
+    transition: none;
+  }
+}
 .kr-display {
   font-family: var(--font-space-grotesk), "Space Grotesk", -apple-system,
     BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
@@ -424,14 +497,55 @@ button:not(:disabled) {
   }
 }
 
+/* ---- Browser scrollbars ---- */
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink-600) 90%, transparent) transparent;
+}
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ink-600) 80%, transparent);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent-500) 45%, var(--color-ink-600));
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* thin scrollbars for code blocks */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink-600) 90%, transparent) transparent;
+}
 .scroll-thin::-webkit-scrollbar {
   height: 8px;
   width: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: var(--color-ink-600);
+  background: color-mix(in srgb, var(--color-ink-600) 85%, transparent);
+  border: 2px solid transparent;
   border-radius: 999px;
+  background-clip: padding-box;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent-500) 45%, var(--color-ink-600));
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
 }
 
 /* changelog: item category label */

@@ -2,30 +2,41 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  CircleHelp,
+  Database,
+  Download,
+  LayoutDashboard,
+  Link2,
+  Shield,
+  Terminal,
+  Users,
+  Zap,
+} from "lucide-react";
 
 const GROUPS = [
   {
     title: "Getting started",
     links: [
-      { href: "/docs", label: "Overview", icon: "dashboard" },
-      { href: "/docs/quick-start", label: "Quick start", icon: "bolt" },
-      { href: "/docs/installation", label: "Installation", icon: "download" },
-      { href: "/docs/connect-provider", label: "Connect a provider", icon: "link" },
+      { href: "/docs", label: "Overview", icon: LayoutDashboard },
+      { href: "/docs/quick-start", label: "Quick start", icon: Zap },
+      { href: "/docs/installation", label: "Installation", icon: Download },
+      { href: "/docs/connect-provider", label: "Connect a provider", icon: Link2 },
     ],
   },
   {
     title: "Guides",
     links: [
-      { href: "/docs/team-mode", label: "Team mode (connect)", icon: "groups" },
-      { href: "/docs/security", label: "Security", icon: "shield" },
+      { href: "/docs/team-mode", label: "Team mode (connect)", icon: Users },
+      { href: "/docs/security", label: "Security", icon: Shield },
     ],
   },
   {
     title: "Reference",
     links: [
-      { href: "/docs/cli", label: "CLI reference", icon: "terminal" },
-      { href: "/docs/environment-variables", label: "Environment variables", icon: "data_object" },
-      { href: "/docs/faq", label: "FAQ", icon: "help" },
+      { href: "/docs/cli", label: "CLI reference", icon: Terminal },
+      { href: "/docs/environment-variables", label: "Environment variables", icon: Database },
+      { href: "/docs/faq", label: "FAQ", icon: CircleHelp },
     ],
   },
 ];
@@ -55,7 +66,7 @@ export function DocsSidebar() {
                         : "text-slate-400 hover:text-accent-500"
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[17px] leading-none">{l.icon}</span>
+                    <l.icon size={17} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
                     {l.label}
                   </Link>
                 </li>

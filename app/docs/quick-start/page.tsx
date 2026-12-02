@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui";
 import { CodeBlock } from "@/components/CodeBlock";
 import { ToolConfigurator } from "@/components/ToolConfigurator";
@@ -64,7 +65,7 @@ export default function QuickStartPage() {
         {STEPS.map((s) => (
           <section key={s.title}>
             <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-              <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">arrow_forward</span>
+              <ArrowRight size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
               {s.title}
             </h2>
             <p className="mt-2 leading-relaxed text-slate-400">{s.body}</p>

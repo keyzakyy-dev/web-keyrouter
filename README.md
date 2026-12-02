@@ -1,6 +1,6 @@
 # KeyRouter Website
 
-Marketing + documentation site for [KeyRouter](https://github.com/keyzakyy-dev/keyrouter), a self-hosted AI router. Built from the [PRD](PRD%20Website%20KeyRouter.md).
+Marketing + documentation site for [KeyRouter](https://github.com/keyzakyy-dev/keyrouter), a self-hosted AI router.
 
 ## Stack
 
@@ -22,19 +22,21 @@ The site is a fully static export (`output: "export"`), deployable to Cloudflare
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and deploys to Cloudflare Pages via Wrangler. Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets, and adjust the project name in the workflow.
+Deployments run through Vercel's Git integration: pushing to the production branch builds the static export and publishes `out/`. Any other static host works too: run `npm run build` and upload `out/`.
 
 ## Structure
 
 ```
-app/            # pages (/, features, how-it-works, providers, compare, docs/*, community, about, legal)
-components/     # Nav, Footer, InstallBox, CodeBlock, RoutingDiagram, DocsSidebar, ProvidersExplorer
-data/           # providers.json
-public/         # statics (screenshot)
+app/            # pages (/, features, compare, changelog, about, legal, docs/*)
+components/     # Nav, Footer, InstallBox, CodeBlock, DocsSidebar, DocsSearch, etc.
+data/           # providers.json, cli.json, env-vars.json, CHANGELOG.md
+lib/            # metadata helpers, changelog parser, current version
+public/         # statics, screenshots, provider logos
 ```
 
-## Notes
+## Keeping content in sync
 
-- EN only for now; `messages/` + i18n structure is introduced when ID/ZH-CN lands.
-- `data/providers.json` is the single source for the providers page — keep it updated.
-- Docs content is written in `app/docs/*`; keep it in sync with the repo's README / `.env.example`.
+- `data/providers.json` is the single source for the provider catalog; keep it updated.
+- `data/CHANGELOG.md` mirrors the upstream repo's changelog; `lib/version.ts` holds the release shown in the UI. Bump both together with a new upstream release.
+- Docs content is written in `app/docs/*`; keep it in sync with the upstream repo's README / `.env.example`.
+- EN only for now; a `messages/` + i18n structure is introduced when ID/ZH-CN lands.

@@ -81,6 +81,15 @@ export function Nav() {
     };
   }, []);
 
+  // Expose the hide state to CSS so in-page sticky navs can move up and take
+  // the header's place while it is off-screen.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (hidden) root.setAttribute("data-nav-hidden", "true");
+    else root.removeAttribute("data-nav-hidden");
+    return () => root.removeAttribute("data-nav-hidden");
+  }, [hidden]);
+
   return (
     <header
       className="fixed inset-x-0 top-0 z-50 px-4 pt-4 transition-transform duration-300 md:px-6"

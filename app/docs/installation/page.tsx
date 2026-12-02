@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import { Code, FolderGit2, Layers } from "lucide-react";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = pageMeta(
@@ -19,7 +20,7 @@ export default function InstallationPage() {
       <div className="mt-10 space-y-14">
         <section>
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">code</span>
+            <Code size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             npm (recommended for desktop)
           </h2>
           <p className="mt-2 leading-relaxed text-slate-400">
@@ -38,7 +39,7 @@ export default function InstallationPage() {
 
         <section>
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">layers</span>
+            <Layers size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             Docker (server / VPS)
           </h2>
           <p className="mt-2 leading-relaxed text-slate-400">
@@ -51,7 +52,7 @@ export default function InstallationPage() {
   -p 20131:20131 \\
   -v "$HOME/.keyrouter:/app/data" \\
   -e DATA_DIR=/app/data \\
-  keyzakyy-dev/keyrouter:latest`}
+  keyzakyy/keyrouter:latest`}
               lang="bash"
               title="docker run"
             />
@@ -60,7 +61,7 @@ export default function InstallationPage() {
 
         <section>
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">source</span>
+            <FolderGit2 size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             From source
           </h2>
           <div className="mt-4">

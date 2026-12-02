@@ -6,10 +6,18 @@
     { "name": "INITIAL_PASSWORD", "required": "Yes", "desc": "Initial dashboard password, change it after first login." },
     { "name": "DATA_DIR", "required": "Yes", "desc": "Data directory. Defaults to ~/.keyrouter." },
     { "name": "PORT", "required": "No", "desc": "Server port. Defaults to 20131." },
+    { "name": "NODE_ENV", "required": "No", "desc": "Runtime mode; use production for deployments." },
     { "name": "API_KEY_SECRET", "required": "No", "desc": "Secret for API keys issued by the endpoint proxy." },
     { "name": "MACHINE_ID_SALT", "required": "No", "desc": "Salt for machine identity." },
-    { "name": "CLOUD_URL", "required": "No", "desc": "Cloud sync endpoint. Off by default; set your own domain to enable." },
+    { "name": "ENABLE_REQUEST_LOGS", "required": "No", "desc": "Persist per-request logs. Defaults to false." },
+    { "name": "OBSERVABILITY_ENABLED", "required": "No", "desc": "Enable observability hooks. Defaults to true." },
+    { "name": "AUTH_COOKIE_SECURE", "required": "No", "desc": "Mark auth cookies Secure. Set true behind HTTPS." },
+    { "name": "REQUIRE_API_KEY", "required": "No", "desc": "Reject /v1 requests that do not carry an API key." },
     { "name": "BASE_URL", "required": "No", "desc": "Public base URL of this instance." },
-    { "name": "HTTP_PROXY / HTTPS_PROXY", "required": "No", "desc": "Optional outbound proxy for upstream calls." }
+    { "name": "NEXT_PUBLIC_BASE_URL", "required": "No", "desc": "Public base URL for the browser (backward-compatible)." },
+    { "name": "CLOUD_URL", "required": "No", "desc": "Cloud sync endpoint. Off by default; set your own domain to enable." },
+    { "name": "NEXT_PUBLIC_CLOUD_URL", "required": "No", "desc": "Public cloud sync endpoint (backward-compatible)." },
+    { "name": "SEARXNG_URL", "required": "No", "desc": "SearXNG endpoint for the built-in web-search provider." },
+    { "name": "HTTP_PROXY / HTTPS_PROXY / ALL_PROXY / NO_PROXY", "required": "No", "desc": "Optional outbound proxy for upstream calls. Lowercase variants work too." }
   ]
 }

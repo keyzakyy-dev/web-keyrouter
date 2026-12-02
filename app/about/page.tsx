@@ -53,7 +53,11 @@ export default function AboutPage() {
                 <a href="https://github.com/decolua/9router" className="text-accent-300 underline underline-offset-2">9Router</a>{" "}
                 by{" "}
                 <a href="https://github.com/decolua" className="text-accent-300 underline underline-offset-2">decolua</a>
-                , released under the MIT license. The original copyright notice and license
+                , with ideas from{" "}
+                <a href="https://github.com/giienew/9router-pro" className="text-accent-300 underline underline-offset-2">9Router Pro</a>{" "}
+                by{" "}
+                <a href="https://github.com/giienew" className="text-accent-300 underline underline-offset-2">Gienetic</a>
+                . Both are released under the MIT license. The original copyright notice and license
                 terms are preserved in the project's LICENSE file.
               </p>
               <p className="mt-3 leading-relaxed text-slate-400">

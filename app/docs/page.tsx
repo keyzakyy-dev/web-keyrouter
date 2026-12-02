@@ -1,5 +1,18 @@
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import {
+  CircleHelp,
+  Database,
+  Download,
+  ExternalLink,
+  Library,
+  Link2,
+  Rocket,
+  Shield,
+  Terminal,
+  Users,
+  Zap,
+} from "lucide-react";
 import { Card } from "@/components/ui";
 import { CodeBlock } from "@/components/CodeBlock";
 
@@ -12,28 +25,28 @@ export const metadata = pageMeta(
 const GROUPS = [
   {
     title: "Getting started",
-    icon: "rocket_launch",
+    icon: Rocket,
     links: [
-      { href: "/docs/quick-start", label: "Quick start", desc: "From zero to a routed request in under five minutes.", icon: "bolt" },
-      { href: "/docs/installation", label: "Installation", desc: "npm CLI, Docker, or from source.", icon: "download" },
-      { href: "/docs/connect-provider", label: "Connect a provider", desc: "Add a provider and point your tool at KeyRouter.", icon: "link" },
+      { href: "/docs/quick-start", label: "Quick start", desc: "From zero to a routed request in under five minutes.", icon: Zap },
+      { href: "/docs/installation", label: "Installation", desc: "npm CLI, Docker, or from source.", icon: Download },
+      { href: "/docs/connect-provider", label: "Connect a provider", desc: "Add a provider and point your tool at KeyRouter.", icon: Link2 },
     ],
   },
   {
     title: "Guides",
-    icon: "menu_book",
+    icon: Library,
     links: [
-      { href: "/docs/team-mode", label: "Team mode (connect)", desc: "Wire up your whole team's tools in one command.", icon: "groups" },
-      { href: "/docs/security", label: "Security", desc: "Password, secrets, and exposure guidelines.", icon: "shield" },
+      { href: "/docs/team-mode", label: "Team mode (connect)", desc: "Wire up your whole team's tools in one command.", icon: Users },
+      { href: "/docs/security", label: "Security", desc: "Password, secrets, and exposure guidelines.", icon: Shield },
     ],
   },
   {
     title: "Reference",
-    icon: "terminal",
+    icon: Terminal,
     links: [
-      { href: "/docs/cli", label: "CLI reference", desc: "Every keyrouter command and flag.", icon: "terminal" },
-      { href: "/docs/environment-variables", label: "Environment variables", desc: "The full configuration surface.", icon: "data_object" },
-      { href: "/docs/faq", label: "FAQ", desc: "Common questions and answers.", icon: "help" },
+      { href: "/docs/cli", label: "CLI reference", desc: "Every keyrouter command and flag.", icon: Terminal },
+      { href: "/docs/environment-variables", label: "Environment variables", desc: "The full configuration surface.", icon: Database },
+      { href: "/docs/faq", label: "FAQ", desc: "Common questions and answers.", icon: CircleHelp },
     ],
   },
 ];
@@ -83,7 +96,7 @@ export default function DocsPage() {
         {GROUPS.map((g) => (
           <section key={g.title}>
             <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-              <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">{g.icon}</span>
+              <g.icon size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
               {g.title}
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -91,7 +104,7 @@ export default function DocsPage() {
                 <Link key={s.href} href={s.href}>
                   <Card className="h-full p-5 transition-colors hover:border-accent-500/40">
                     <div className="flex items-center gap-2.5">
-                      <span className="material-symbols-outlined text-[18px] leading-none text-accent-300">{s.icon}</span>
+                      <s.icon size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
                       <h3 className="text-base font-semibold text-white">{s.label}</h3>
                     </div>
                     <p className="mt-1.5 text-sm text-slate-400">{s.desc}</p>
@@ -105,7 +118,7 @@ export default function DocsPage() {
 
       <div className="mt-14">
         <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-          <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">library_books</span>
+          <Library size={20} strokeWidth={1.75} aria-hidden="true" className="text-accent-300" />
           More from the repo
         </h2>
         <p className="mt-2 text-sm text-slate-400">
@@ -123,7 +136,7 @@ export default function DocsPage() {
               >
                 <span className="flex items-center gap-2 text-sm font-semibold text-white">
                   {d.label}
-                  <span className="material-symbols-outlined text-[16px] leading-none text-slate-500">open_in_new</span>
+                  <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" className="text-slate-500" />
                 </span>
                 <span className="mt-1 block text-sm text-slate-400">{d.desc}</span>
               </a>
@@ -134,7 +147,7 @@ export default function DocsPage() {
 
       <div className="mt-14">
         <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-          <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">terminal</span>
+          <Terminal size={20} strokeWidth={1.75} aria-hidden="true" className="text-accent-300" />
           First commands
         </h2>
         <div className="mt-4 space-y-4">

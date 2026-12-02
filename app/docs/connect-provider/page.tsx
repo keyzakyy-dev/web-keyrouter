@@ -1,4 +1,5 @@
 import { pageMeta } from "@/lib/seo";
+import { CircleCheck, Link, Link2 } from "lucide-react";
 import { CodeBlock } from "@/components/CodeBlock";
 
 export const metadata = pageMeta(
@@ -18,7 +19,7 @@ export default function ConnectProviderPage() {
       <div className="mt-10 space-y-12">
         <section>
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">add_link</span>
+            <Link2 size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             Add a provider
           </h2>
           <p className="mt-2 leading-relaxed text-slate-400">
@@ -44,7 +45,7 @@ export default function ConnectProviderPage() {
 
         <section>
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">link</span>
+            <Link size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             Point a tool at KeyRouter
           </h2>
           <p className="mt-2 leading-relaxed text-slate-400">
@@ -68,7 +69,7 @@ Model     : kr/claude-sonnet-4.5`}
 
         <section>
           <h2 className="flex items-center gap-2.5 text-xl font-semibold text-white">
-            <span className="material-symbols-outlined text-[20px] leading-none text-accent-300">check_circle</span>
+            <CircleCheck size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-accent-300" />
             Verify
           </h2>
           <p className="mt-2 leading-relaxed text-slate-400">
